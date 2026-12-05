@@ -1,5 +1,5 @@
 import type { Language } from "./jirai.types.ts";
-/** Built-in English and Japanese strings used by the player and renderer.
+/** Built-in English, Japanese and French strings used by the player and renderer.
  *
  * @example
  * ```ts
@@ -79,8 +79,42 @@ export const STRINGS = {
     help: "タップで開く、右クリックか長押しで印を付けます。矢印キーで移動、Enterで開く、FかSpaceで印を付けます。旗の数が合う数字をタップすると周囲が開きます。",
     error: "推測なしで解ける盤が見つかりませんでした。別のシード、別の開始マス、または少ない地雷で試してください。",
   },
+  fr: {
+    board: "Grille de démineur",
+    covered: "non ouverte",
+    flag: "marquée d'un drapeau",
+    question: "incertaine",
+    empty: "vide",
+    mine: "mine",
+    wrong: "drapeau erroné",
+    ready: "Ouvrez une case pour commencer. Votre première case est sûre.",
+    playing: "Lisez les chiffres. Ouvrez toutes les cases sûres.",
+    won: "Toutes les cases sûres sont ouvertes. Bien joué.",
+    lost: "Une mine. Réessayez la même grille, ou commencez-en une autre.",
+    checking: "Recherche d'une grille qui se résout sans avoir à deviner…",
+    restart: "Recommencer",
+    hint: "Indice",
+    reveal: "Ouvrir",
+    mark: "Marquer",
+    mines: "Mines restantes",
+    time: "Temps",
+    moves: "Coups",
+    clear: "Cases ouvertes",
+    view: "Grille seulement",
+    close: "Fermer",
+    hintNone: "Aucun coup certain n'a pu être démontré. Il faudra peut-être deviner.",
+    hintSafe: "Cette case est sûre.",
+    hintMine: "Cette case contient une mine.",
+    count: "Le chiffre voisin suffit pour conclure.",
+    overlap: "Comparez les chiffres dont les zones se chevauchent.",
+    total: "Le nombre total de mines permet de conclure.",
+    enumeration: "Toutes les dispositions compatibles avec les chiffres donnent la même réponse.",
+    help: "Touchez pour ouvrir; clic droit ou appui long pour marquer. Flèches pour se déplacer, Entrée pour ouvrir, F ou Espace pour marquer. Touchez un chiffre ouvert pour ouvrir ses cases voisines quand le nombre de drapeaux correspond.",
+    error:
+      "Aucune grille vérifiée n'a été trouvée. Essayez une autre graine, une autre case de départ ou moins de mines.",
+  },
 } as const;
 /** Returns the built-in interface strings for a locale. */
-export function words(language: Language = "en"): (typeof STRINGS)["en"] | (typeof STRINGS)["ja"] {
+export function words(language: Language = "en"): (typeof STRINGS)[Language] {
   return STRINGS[language];
 }

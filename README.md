@@ -64,7 +64,7 @@ const board = makeOrthogonalBoard(settings, 40); // counts only edge-sharing nei
 
 ## Who it is for
 
-- **Puzzle and game sites** that want Minesweeper with boards a player can trust: seeded fields that deal the same everywhere, a safe opening, verified no-guess deals, and the words in English and Japanese.
+- **Puzzle and game sites** that want Minesweeper with boards a player can trust: seeded fields that deal the same everywhere, a safe opening, verified no-guess deals, and the words in English, Japanese and French.
 - **Developers of other front ends** who want the rules, the dealer and the deduction solver as plain functions, with no DOM, and their own drawing on top.
 - **Players and teachers** who want to learn why a cell is safe: the hints explain the deduction that proves it, and a level steps up a measured difficulty.
 
@@ -77,7 +77,7 @@ const board = makeOrthogonalBoard(settings, 40); // counts only edge-sharing nei
 - **Verified no-guess deals:** optional deduction-only dealing accepts a board only when the solver proves every safe cell from the opening, even at extra-hard's 25% mines. It throws `GenerationError` when the bounded search cannot prove one.
 - **Fixed seeded fields:** after the opening, mines never move. A seed and settings reproduce the same deal.
 - **Familiar play:** reveal, flag, question-mark, chord, flood-open, explained hint, timer, undo by saved replay, and a just-the-board dialog.
-- **Accessible controls:** keyboard navigation, pointer and touch, long press to mark, English and Japanese strings, and board labels read by assistive technology.
+- **Accessible controls:** keyboard navigation, pointer and touch, long press to mark, English, Japanese and French strings, and board labels read by assistive technology.
 - **Materials and markers:** ivory, wood or slate; flags, stones or flowers. Host CSS can replace the palette.
 
 ### What's in it
@@ -667,7 +667,7 @@ The browser player uses ES modules, SVG, custom elements, dialogs and module wor
 
 ## Languages
 
-The player's words are English and Japanese, chosen with the `language` option or the `lang` attribute: the buttons, the status lines, the hints and the labels read by assistive technology. Corrections to the Japanese are welcome as issues.
+The player's words are English, Japanese and French, chosen with the `language` option or the `lang` attribute (any `ja-*` or `fr-*` tag): the buttons, the status lines, the hints and the labels read by assistive technology. Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), made and held by a test. Corrections to the Japanese and French are welcome as issues. The demo page switches between English and Japanese; its builder and embed page also offer French.
 
 ## Roadmap
 
@@ -779,7 +779,7 @@ Bug reports and pull requests are welcome in the [issues](https://github.com/joh
 
 ## Changes
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.5.1, changes nothing a player sees.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.0, adds French to the player's words.
 
 ## Licence
 

@@ -12,12 +12,12 @@ if(!query.has("cols")){const old=integer("width",3,60);if(old!==null)settings.wi
 for(const[name,choices]of[["grid",["square","orthogonal","hex","wrap"]],["shape",["rectangle","heart","star","hexagon"]],["opening",["safe","clear"]]])if(choices.includes(query.get(name)))settings[name]=query.get(name);
 if(query.has("no-guess")&&["","true","on","1","false","off","no","0"].includes(query.get("no-guess").toLowerCase()))settings.noGuess=!["false","off","no","0"].includes(query.get("no-guess").toLowerCase());
 if(validSettings(settings)){for(const[name,key]of[["cols","width"],["rows","height"],["mines","mines"],["seed","seed"],["grid","grid"],["shape","shape"],["opening","opening"],["no-guess","noGuess"]])if(settings[key]!==undefined)board.setAttribute(name,String(settings[key]));}
-board.setAttribute("size","medium");for(const[name,choices]of[["size",["small","medium","large"]],["theme",["auto","light","dark"]],["lang",["en","ja"]],["material",["ivory","wood","slate"]],["pieces",["flags","stones","flowers"]]])one(name,choices);
+board.setAttribute("size","medium");for(const[name,choices]of[["size",["small","medium","large"]],["theme",["auto","light","dark"]],["lang",["en","ja","fr"]],["material",["ivory","wood","slate"]],["pieces",["flags","stones","flowers"]]])one(name,choices);
 const width=integer("width",100,2000);if(width!==null)board.setAttribute("width",String(width));
 if(query.has("daily"))try{embedDay(query.get("daily"));board.setAttribute("daily",query.get("daily"));}catch{/* Ignore an invalid day. */}
 if(query.has("controls")&&["","true","on","1","false","off","no","0"].includes(query.get("controls").toLowerCase()))board.setAttribute("controls",query.get("controls"));
 if(query.has("label")&&query.get("label").length<=200)board.setAttribute("label",query.get("label"));
 if(query.has("progress")&&query.get("progress").length<=10000&&gameFromProgress(query.get("progress"))!==null)board.setAttribute("progress",query.get("progress"));
-if(query.get("lang")==="ja")document.documentElement.lang="ja";
+if(["ja","fr"].includes(query.get("lang")))document.documentElement.lang=query.get("lang");
 for(const type of["jirai-load","jirai-error","jirai-change","jirai-finish"])board.addEventListener(type,event=>{if(parent!==window)parent.postMessage({type:event.type,detail:JSON.parse(JSON.stringify(event.detail))},"*");});document.body.append(board);
 </script></body></html>

@@ -6,8 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-06
+
 ### Added
 
+- French: the player's words (`STRINGS.fr`), chosen by `language: "fr"` or `lang="fr"`. The element now reads any `ja-*` or `fr-*` tag (a `lang` such as `ja-JP` used to find no words). New review lists `docs/strings-ja.md` and `docs/strings-fr.md`, held by `src/strings.test.ts`, which also checks every language has every key. The builder and embed page offer French.
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 
 ## [0.5.1] - 2026-10-31

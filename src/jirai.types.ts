@@ -208,7 +208,7 @@ export type GenerationOptions = { attempts?: number; repairs?: number; repair?: 
  * console.log(value);
  * ```
  */
-export type Language = "en" | "ja";
+export type Language = "en" | "ja" | "fr";
 /** Board colours for drawing and mounted play.
  *
  * @example

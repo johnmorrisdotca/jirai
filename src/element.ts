@@ -5,6 +5,10 @@ import { dailySeed } from "./keep.ts";
 import { mountJirai } from "./mount.ts";
 import type { JiraiMount, MountOptions } from "./ui.types.ts";
 
+const languageOfTag = (tag: string): Language => {
+  const lower = tag.toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
+};
 const ElementBase = typeof HTMLElement === "undefined" ? (class {} as typeof HTMLElement) : HTMLElement;
 const isOn = (value: string | null, fallback = true): boolean =>
   value === null ? fallback : !["off", "false", "no", "0"].includes(value.trim().toLowerCase());
@@ -336,8 +340,7 @@ export class JiraiElement extends ElementBase {
       const look = {
         material: (this.getAttribute("material") ?? "ivory") as Material,
         pieces: (this.getAttribute("pieces") ?? "flags") as Pieces,
-        language: (this.getAttribute("lang") ??
-          (this.ownerDocument.documentElement.lang === "ja" ? "ja" : "en")) as Language,
+        language: languageOfTag(this.getAttribute("lang") ?? this.ownerDocument.documentElement.lang),
         hint: this.#options.hint,
       };
       if (key === this.#key && this.#mounted !== null) {
