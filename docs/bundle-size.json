@@ -3,31 +3,31 @@
   "entries": {
     ".": {
       "minified": 21025,
-      "gzip": 7772
+      "gzip": 7804
     },
     "./orthogonal": {
       "minified": 17790,
-      "gzip": 6535
+      "gzip": 6551
     },
     "./play": {
       "minified": 34189,
-      "gzip": 12787
+      "gzip": 12889
     },
     "./draw": {
       "minified": 10889,
-      "gzip": 4486
+      "gzip": 4540
     },
     "./element": {
       "minified": 42302,
-      "gzip": 15153
+      "gzip": 15250
     },
     "./element/define": {
       "minified": 42307,
-      "gzip": 15159
+      "gzip": 15257
     },
     "./react": {
       "minified": 71816,
-      "gzip": 23998
+      "gzip": 24160
     }
   }
 }

@@ -1,7 +1,8 @@
 // Builds the standalone game into site/ for GitHub Pages: the page, written here from the family's shared head,
 // header and footer, with the family's stylesheet, Jirai's own, the page's script and the compiled library beside it.
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { API_CSS, apiPage } from "./api.mjs";
+import { buildDocsSite } from "./docs-site.mjs";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -51,7 +52,8 @@ const page = (await readFile("demo/index.html", "utf8"))
 await writeFile("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
-await writeFile("site/api.css", API_CSS);
+const theme = await readFile("demo/jirai-theme.css", "utf8");
+await writeFile("site/api.css", `${API_CSS}\n${theme}`);
 await writeFile("site/api.html", apiPage({ id, name: "Jirai", icon }));
 console.log("The standalone game is in site/. Serve it over HTTP to play.");
 
@@ -84,3 +86,8 @@ await writeFile(
     (_match, key) => builderParts[key],
   ),
 );
+
+if (process.argv.includes("--docs")) {
+  await buildDocsSite();
+  await appendFile("site/docs/docs.css", `\n${theme}`);
+}

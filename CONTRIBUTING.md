@@ -99,7 +99,7 @@ browser and device.
 ```sh
 pnpm check
 pnpm test:package
-pnpm test:demo      # build the demo and play it in a real browser
+TEST_PORT=8626 pnpm test:demo  # test the demo in Chromium, including axe and screenshots on Linux
 pnpm site
 ```
 

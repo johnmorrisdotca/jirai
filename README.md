@@ -761,17 +761,22 @@ Jirai is one of thirty-two packages, each made for the same site, each at
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm check          # lint, types, tests and the presentation checks
+pnpm check          # Biome, build, strict types, coverage, presentation and the packed package
+pnpm test --coverage  # Vitest with V8 coverage floors
+pnpm format         # format and apply safe Biome fixes
 pnpm test:package   # build and import the actual npm tarball
 pnpm docs:check       # typecheck and run API and guide examples
 pnpm docs:site        # build the documentation and its local search
-pnpm test:demo      # browser flows against the built page
+TEST_PORT=8626 pnpm test:demo  # Playwright flows, screenshots and axe checks
 pnpm site           # build the standalone page into site/
+PORT=8625 node scripts/serve.mjs  # preview the built site
 pnpm test:readme    # run every example in this README against the built package
 pnpm screenshots:readme  # take the README's pictures from the built demo, in light and dark
 ```
 
-The standalone game is `site/index.html`. The preview binds to `127.0.0.1:8625`; see [CONTRIBUTING.md](CONTRIBUTING.md) before changing the engine or player.
+Check each port with `lsof -iTCP:<port> -sTCP:LISTEN` before using it. The standalone game is `site/index.html`. Playwright compares desktop and phone screenshots in the pinned Linux Chromium image used by CI. See [CONTRIBUTING.md](CONTRIBUTING.md) before changing the engine or player.
+
+`pnpm check` で Biome、ビルド、厳格な型チェック、Vitest のカバレッジ、配布用パッケージを確認します。`TEST_PORT=8626 pnpm test:demo` で Playwright の操作テストと axe の検査を実行し、CI の Linux 環境ではパソコンとスマートフォンのスクリーンショットも比較します。
 
 ## Contributing
 

@@ -21,7 +21,7 @@ test("a verified field, notes, hints, appearance and just-board mode", async ({ 
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
   await expect(page.locator('[data-cell="1"]')).toHaveAttribute("data-kind", "open");
-  await page.screenshot({ path: `../jirai-${test.info().project.name}.png`, fullPage: true });
+  await page.screenshot({ path: test.info().outputPath("played-field.png"), fullPage: true });
   expect(errors).toEqual([]);
 });
 for (const grid of ["hex", "wrap"])
