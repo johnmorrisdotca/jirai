@@ -31,7 +31,7 @@
     "domains": { "react": "recommended" },
     "rules": {
       "a11y": { "preset": "recommended" },
-      "complexity": { "noImportantStyles": "off", "noUselessThisAlias": "error" },
+      "complexity": { "noImportantStyles": "off" },
       "correctness": { "noUnusedImports": "error" },
       "nursery": {
         "noFloatingPromises": "error",
