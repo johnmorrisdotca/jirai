@@ -229,7 +229,7 @@ mounted = builder.mount({
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     if (problem(settings) !== null) {
       note.textContent = say(problem(settings));
-      return { destroy() {} };
+      return { destroy: () => undefined };
     }
     const board = globalThis.document.createElement("jirai-board");
     for (const [name, value] of attrs) board.setAttribute(name, value);

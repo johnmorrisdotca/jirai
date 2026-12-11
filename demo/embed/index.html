@@ -1,8 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Jirai · Minesweeper</title><style>html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}body{display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}jirai-board{max-height:100%}</style></head><body><script type="module">
 import "../dist/element-define.js";
-import { DEFAULT_SETTINGS, validSettings, gameFromProgress } from "../dist/index.js";
 import { embedDay } from "../dist/embed-day.js";
-const query=new URLSearchParams(location.search),board=document.createElement("jirai-board");
+import { DEFAULT_SETTINGS, gameFromProgress, validSettings } from "../dist/index.js";
+
+const query=new URLSearchParams(location.search);
+const board=document.createElement("jirai-board");
 const integer=(name,min,max)=>{const value=query.get(name);if(value===null||!/^\d+$/.test(value))return null;const number=Number(value);return number>=min&&number<=max?number:null;};
 const one=(name,choices)=>{const value=query.get(name);if(choices.includes(value))board.setAttribute(name,value);};
 const settings={...DEFAULT_SETTINGS};

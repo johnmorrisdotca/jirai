@@ -4,16 +4,16 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const packed = JSON.parse(
-  execFileSync("npm", ["pack", "--ignore-scripts", "--json"], {
-    encoding: "utf8",
-    shell: process.platform === "win32",
-  }),
-)[0];
 const temp = await mkdtemp(join(tmpdir(), "jirai-package-"));
 try {
+  const packed = JSON.parse(
+    execFileSync("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", temp], {
+      encoding: "utf8",
+      shell: process.platform === "win32",
+    }),
+  )[0];
   await writeFile(join(temp, "package.json"), '{"type":"module","private":true}');
-  execFileSync("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", resolve(packed.filename)], {
+  execFileSync("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", resolve(temp, packed.filename)], {
     cwd: temp,
     stdio: "pipe",
     shell: process.platform === "win32",

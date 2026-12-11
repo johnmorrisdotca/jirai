@@ -191,7 +191,7 @@ const pageWords = Object.fromEntries(
     },
   ]),
 );
-const pageLanguage = familyLanguage({
+const pageLanguage = globalThis.familyLanguage({
   id: "jirai",
   words: pageWords,
   onChange: (lang) => {

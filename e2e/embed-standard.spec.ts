@@ -70,7 +70,7 @@ test("reflected aliases preserve appearance changes and legacy dimensions", asyn
       pieces: unknown;
     };
     b.play(0, true);
-    b.options = { onChange: () => {} };
+    b.options = { onChange: () => undefined };
     b.pieces = "flowers";
     return { mark: b.game().marks[0], pieces: element.getAttribute("pieces"), progress: typeof b.progress };
   });

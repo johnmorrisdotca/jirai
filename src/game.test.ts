@@ -216,8 +216,6 @@ describe("moves", () => {
   });
 });
 
-export { fixedGame };
-
 it("keeps assisted status through public progress and rejects invalid assisted data", () => {
   const game = { ...newGame(), helped: true };
   expect(gameFromProgress(gameProgress(game))?.helped).toBe(true);
