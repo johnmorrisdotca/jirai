@@ -33,6 +33,7 @@ export function JiraiBoard({
   useEffect(() => {
     latest.current = { onChange, onFinish, onError };
   });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Board options are read on mount. A new key starts a new board.
   useEffect(() => {
     if (host.current === null) return;
     const board = mountJirai(host.current, {

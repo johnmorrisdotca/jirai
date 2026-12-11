@@ -1,4 +1,64 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["./scripts/biome-family.json"]
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!**/*.yml",
+      "!**/*.yaml",
+      "!docs",
+      "!**/*.data.ts",
+      "!**/tsconfig*.json",
+      "!demo/family.css",
+      "!e2e/docs-site.demo.mjs",
+      "!scripts/api.mjs",
+      "!scripts/biome-family.json",
+      "!scripts/check-readme-examples.mjs",
+      "!scripts/docs-site.mjs",
+      "!scripts/family-readme.mjs",
+      "!scripts/family-template.mjs",
+      "!scripts/readme-lint.mjs",
+      "!scripts/readme-pictures-lib.mjs",
+      "!scripts/release-notes.mjs",
+      "!src/docs-site.test.js",
+      "!src/family.test.js",
+      "!src/readme.test.js"
+    ]
+  },
+  "formatter": { "enabled": true, "lineWidth": 120 },
+  "linter": {
+    "domains": { "react": "recommended" },
+    "rules": {
+      "a11y": { "preset": "recommended" },
+      "complexity": { "noImportantStyles": "off" },
+      "correctness": { "noUnusedImports": "error" },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "useConst": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error"
+      },
+      "suspicious": { "noEmptyInterface": "error", "noNonNullAssertedOptionalChain": "error" }
+    }
+  },
+  "html": { "formatter": { "enabled": false }, "linter": { "enabled": true } },
+  "overrides": [
+    {
+      "includes": ["src/embed-day.ts", "src/embed-day.test.ts"],
+      "formatter": { "enabled": false },
+      "assist": { "enabled": false }
+    }
+  ]
 }

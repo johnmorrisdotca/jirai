@@ -1,8 +1,12 @@
 node_modules/
+.pnpm-store/
 dist/
 site/
 test-results/
 playwright-report/
+coverage/
+.env*
+!.env.example
 *.tgz
 .DS_Store
 .readme-examples/

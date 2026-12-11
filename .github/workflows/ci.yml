@@ -20,7 +20,10 @@ jobs:
       - run: pnpm check
       - run: pnpm build
   demo:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -29,8 +32,9 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
       - name: The demo, played in Chromium at a phone's width and a desk's
+        env:
+          TEST_PORT: '8626'
         run: pnpm test:demo
   package:
     runs-on: ${{ matrix.os }}

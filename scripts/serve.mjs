@@ -3,6 +3,10 @@ import { createServer } from "node:http";
 import { extname, resolve } from "node:path";
 
 const root = resolve("site");
+const port = Number(process.env.PORT);
+if (!Number.isInteger(port) || port < 8625 || port > 8649) {
+  throw new Error("Set PORT to a free Jirai port (8625–8649).");
+}
 const types = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -25,6 +29,4 @@ createServer(async (req, res) => {
     res.writeHead(404);
     res.end("Not found");
   }
-}).listen(Number(process.env.PORT ?? 8625), "127.0.0.1", () =>
-  console.log(`Jirai is ready on localhost:${process.env.PORT ?? 8625}`),
-);
+}).listen(port, "127.0.0.1", () => console.log(`Jirai is ready on localhost:${port}`));

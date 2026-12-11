@@ -1,0 +1,4 @@
+/* Keep muted text readable on the light sand background. */
+:root {
+  --muted: #656a63;
+}
