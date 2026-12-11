@@ -11,9 +11,10 @@ export default defineConfig({
   timeout: 30_000,
   fullyParallel: false,
   use: { baseURL: `http://127.0.0.1:${port}` },
+  // The shared docs suite uses these names to run its desktop and phone checks once each.
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "phone", use: { ...devices["iPhone 13"], defaultBrowserType: "chromium" } },
+    { name: "chromium-desk", use: { ...devices["Desktop Chrome"] } },
+    { name: "chromium-phone", use: { ...devices["iPhone 13"], defaultBrowserType: "chromium" } },
   ],
   webServer: {
     command: "node scripts/serve.mjs",
