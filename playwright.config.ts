@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// The preview port is 6902 unless TEST_PORT says otherwise, for a machine where that one is taken.
-const port = process.env.TEST_PORT ?? "6902";
+// The preview port is 8625 and the test port is 8626, unless TEST_PORT says otherwise.
+const port = process.env.TEST_PORT ?? "8626";
 export default defineConfig({
   testDir: "e2e",
   testMatch: ["**/*.test.ts", "**/*.spec.ts", "**/*.spec.js", "**/*.demo.mjs"],

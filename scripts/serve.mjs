@@ -25,6 +25,6 @@ createServer(async (req, res) => {
     res.writeHead(404);
     res.end("Not found");
   }
-}).listen(Number(process.env.PORT ?? 6902), "127.0.0.1", () =>
-  console.log(`Jirai is ready on localhost:${process.env.PORT ?? 6902}`),
+}).listen(Number(process.env.PORT ?? 8625), "127.0.0.1", () =>
+  console.log(`Jirai is ready on localhost:${process.env.PORT ?? 8625}`),
 );

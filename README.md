@@ -771,7 +771,7 @@ pnpm test:readme    # run every example in this README against the built package
 pnpm screenshots:readme  # take the README's pictures from the built demo, in light and dark
 ```
 
-The standalone game is `site/index.html`. The preview binds to `127.0.0.1:6902`; see [CONTRIBUTING.md](CONTRIBUTING.md) before changing the engine or player.
+The standalone game is `site/index.html`. The preview binds to `127.0.0.1:8625`; see [CONTRIBUTING.md](CONTRIBUTING.md) before changing the engine or player.
 
 ## Contributing
 
