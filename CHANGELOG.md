@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The README is in English and Japanese, with every heading and paragraph in both. The accessibility notes, the field reference and more examples moved to guides under `docs/guides/`, and the package keywords cover more of what it does, Japanese words among them.
+
 ## [0.6.0] - 2026-12-06
 
 ### Added
