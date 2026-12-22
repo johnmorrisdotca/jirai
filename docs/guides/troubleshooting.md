@@ -23,4 +23,4 @@ A shaped field omits cells; a rectangular index can therefore be inactive. Use `
 
 ## Browser cleanup
 
-Wait for element load/error events and use the native host methods after initialization. Browser mounts need a real HTMLElement and `destroy()` on removal. React initial options require a new key for a different setup. Existing [README examples](../../README.md#examples) and [embed details](../embeds.md) remain preserved.
+Wait for element load/error events and use the native host methods after initialization. Browser mounts need a real HTMLElement and `destroy()` on removal. React initial options require a new key for a different setup. Existing [README examples](../../README.md#examples--使用例) and [embed details](../embeds.md) remain preserved.

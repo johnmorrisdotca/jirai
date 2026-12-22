@@ -521,6 +521,8 @@ The rules, bounded generation, deductions and browser adapters are explained in 
 
 ルール、上限のある生成、推論、ブラウザー用のアダプターは、[仕組みのガイド](docs/guides/architecture.md) で説明しています。もとのソースツリーもすべてそのガイドに残しています。
 
+<a name="the-name"></a>
+
 ## The name / 名前について
 
 *Jirai* (地雷) is Japanese for a land mine, read じらい, said in three beats, *ji-ra-i*. It is made of 地 (*ji*,
