@@ -295,16 +295,6 @@ import "@johnmorrisdotca/jirai/element/define";
 export class GameComponent {}
 ```
 
-### Embed builder / 埋め込みビルダー
-
-[Build a minefield](https://johnmorrisdotca.github.io/jirai/builder.html), preview it and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. The setup is kept in the URL; the embed reads no browser storage.
-
-[盤を作り](https://johnmorrisdotca.github.io/jirai/builder.html)、プレビューを確認して、要素、iframe、モジュール、React 19、Vue、Svelte、Angular、HTML、URL のいずれかの形式でコードをコピーできます。設定は URL に入り、埋め込みはブラウザーの保存領域を読みません。
-
-`<jirai-board cols="9" rows="9" daily="2026-10-09" size="medium" theme="auto">` uses a UTC daily seed. The same date, rules **and first opened cell** give the same field; the safe-opening rule still chooses the board after the first reveal. `size` is `small` (320px), `medium` (480px) or `large` (640px); `width` above 60 is a pixel width. Old `width="9" height="9"` cell dimensions remain supported. See [the embed guide](docs/embeds.md) for reflected properties, host options, events and validation.
-
-`<jirai-board cols="9" rows="9" daily="2026-10-09" size="medium" theme="auto">` は UTC の日付を使うシードで盤を作ります。日付、ルール、**最初に開くマス**が同じなら、同じ盤になります。最初のマスを開いたあと、安全な開始位置のルールに沿って盤が決まります。`size` は `small`（320px）、`medium`（480px）、`large`（640px）から選べます。`width` が60を超えると、ピクセル単位の幅になります。マス数を指定する以前の `width="9" height="9"` も使えます。属性と連動するプロパティ、設置先の設定、イベント、入力の検証は [埋め込みガイド](docs/embeds.md) をご覧ください。
-
 ## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
@@ -440,6 +430,7 @@ Every export of every entry point is in the [API reference](https://johnmorrisdo
 | [Embed and mount / 埋め込みと表示](docs/guides/embed-and-mount.md) | Mount a player, handle events and remove it.<br>プレイヤーを表示し、イベントを扱い、取り除きます。 |
 | [Models and React / 表示モデルと React](docs/guides/models-and-react.md) | Read the drawing model or mount a React player.<br>描画モデルを読み取るか、React でプレイヤーを表示します。 |
 | [Architecture / 仕組み](docs/guides/architecture.md) | Trace generation, clues and browser play through the source.<br>盤の生成、手がかり、ブラウザーでの操作をソースでたどります。 |
+| [Accessibility / アクセシビリティ](docs/guides/accessibility.md) | Play with a keyboard, touch or a screen reader.<br>キーボード、タッチ、スクリーンリーダーで遊びます。 |
 | [Troubleshooting / 困ったとき](docs/guides/troubleshooting.md) | Check errors, invalid cells and missing hints.<br>エラー、無効なマス、ヒントがない場合を確認します。 |
 | [Upgrading / アップグレード](docs/guides/upgrading.md) | Keep existing integrations compatible when upgrading.<br>アップグレード時に既存の組み込みとの互換性を保ちます。 |
 
@@ -502,29 +493,33 @@ The board is capped at 60 cells per side and 2,400 cells overall. Shapes need at
 
 ## Accessibility / アクセシビリティ
 
-- **Every cell is a button with a name.** A screen reader hears the cell's place and state ("5, 5: empty", "3, 2: flag", the number a clue shows), and the board is a labelled group, with `aria-busy` while a field is being dealt. `boardModel` gives the same label for a board you draw yourself.
-- **The status line is spoken.** What to do next, what a hint proved and how the game ended is a `role="status"` line, so a change is announced without moving focus. A hint says which cell is certain and why, so it teaches the deduction as well as giving the answer.
-- **The keyboard plays the whole game.** The board has one tab stop and the arrow keys move between cells; Enter opens, F or Space marks, and an open number whose flags match clears its neighbours. The buttons (Start over, Open or Mark, Hint, Just the board) are native buttons.
-- **Touch and pointer.** Tap opens, a long press or right-click marks, and a Mark button switches a touch screen between opening and marking (`aria-pressed`), so nothing needs a long press. The buttons are at least 44 pixels high.
-- **A number is not told by colour alone.** The clue is a digit, in a colour per value for those who see it; flags, stones and flowers are different shapes, not different colours, and every cell state has its name in the label.
-- **Reduced motion.** The only transition, a cell's background, is on only for `prefers-reduced-motion: no-preference`.
-- **Not yet.** The colour pairs of the three materials have not been measured against WCAG contrast ratios. A very wide field (30 and 40 columns) scrolls sideways inside its box on a narrow screen. The Japanese has not been read by a native reader (see [Languages](#languages)).
+The [accessibility guide](docs/guides/accessibility.md) covers keyboard, touch and screen-reader play, reduced motion, and current limits.
+
+キーボード、タッチ、スクリーンリーダーでの遊び方や、動きを減らす設定、現在の制限については、[アクセシビリティのガイド](docs/guides/accessibility.md)をご覧ください。
 
 ## Browser support / ブラウザー対応
 
 The browser player uses ES modules, SVG, custom elements, dialogs and module workers. Serve built files over HTTP; `file:` pages cannot load its worker. The engine and drawing functions do not need DOM globals. Development and tests require Node 22 or later.
 
+ブラウザー用プレイヤーは ES モジュール、SVG、カスタム要素、ダイアログ、モジュールワーカーを使います。ビルドしたファイルは HTTP で配信してください。`file:` で開いたページはワーカーを読み込めません。エンジンと描画関数は DOM のグローバル変数に依存しません。開発とテストには Node 22 以降が必要です。
+
 ## Languages / 言語
 
 The player's words are English, Japanese and French, chosen with the `language` option or the `lang` attribute (any `ja-*` or `fr-*` tag): the buttons, the status lines, the hints and the labels read by assistive technology. Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), made and held by a test. Corrections to the Japanese and French are welcome as issues. The demo page switches between English and Japanese; its builder and embed page also offer French.
+
+プレイヤーのボタン、状況を伝えるメッセージ、ヒント、支援技術が読み上げるラベルは、`language` オプションか `lang` 属性で英語、日本語、フランス語を選べます（どの `ja-*`、`fr-*` タグも使えます）。すべての文言は [docs/strings-ja.md](./docs/strings-ja.md) と [docs/strings-fr.md](./docs/strings-fr.md) に英語と並べて載せています。この一覧はテストで生成し、内容を確かめています。日本語やフランス語の修正は Issue でお知らせください。デモページは英語と日本語を切り替えられ、ビルダーと埋め込み用のページではフランス語も選べます。
 
 ## Roadmap / 今後の予定
 
 The engine, the dealer, the hints and the player are in. Nothing else is promised for a date; ideas are welcome in the [issues](https://github.com/johnmorrisdotca/jirai/issues).
 
+エンジン、盤の生成、ヒント、プレイヤーはそろっています。ほかの機能の公開時期は決まっていません。アイデアは [Issue](https://github.com/johnmorrisdotca/jirai/issues) でお聞かせください。
+
 ## Architecture / 仕組み
 
 The rules, bounded generation, deductions and browser adapters are explained in the [architecture guide](docs/guides/architecture.md), with the complete original source tree preserved there.
+
+ルール、上限のある生成、推論、ブラウザー用のアダプターは、[仕組みのガイド](docs/guides/architecture.md) で説明しています。もとのソースツリーもすべてそのガイドに残しています。
 
 ## The name / 名前について
 
@@ -532,13 +527,19 @@ The rules, bounded generation, deductions and browser adapters are explained in 
 ground) and 雷 (*rai*, thunder): a mine is thunder buried in the ground. Every number on the board is a clue to
 where it lies. ([Wiktionary: 地雷](https://en.wiktionary.org/wiki/地雷).)
 
+*Jirai*（地雷）は英語の land mine に当たる日本語です。「じらい」と読み、「じ・ら・い」の3拍です。「地」は地面、「雷」はかみなりを表し、地雷は地面に埋まったかみなりです。盤の数字はどれも、地雷の場所を知る手がかりです。（[Wiktionary の「地雷」](https://en.wiktionary.org/wiki/地雷)）
+
 ## Where it comes from, and where it is used / 由来と利用先
 
 Minesweeper's rules are common property. Everything here, the rules, the dealer, the solver, the hints, the pictures and the words, is written for the package, and no third-party puzzle boards or artwork are included.
 
+マインスイーパーのルールは誰でも使えます。ここで使っているルールの実装、盤の生成、推論、ヒント、画像、文言は、すべてこのパッケージのために作ったものです。第三者のパズル盤やイラストは含まれていません。
+
 ### Used by / 利用しているプロジェクト
 
 Using Jirai in something? Open an *Add my project* issue and we will add you.
+
+Jirai を使っているプロジェクトがあれば、*Add my project* の Issue を作ってください。ここに追加します。
 
 ### The family / 関連パッケージ
 
@@ -625,16 +626,24 @@ pnpm screenshots:readme  # take the README's pictures from the built demo, in li
 
 Check each port with `lsof -iTCP:<port> -sTCP:LISTEN` before using it. The standalone game is `site/index.html`. Playwright compares desktop and phone screenshots in the pinned Linux Chromium image used by CI. See [CONTRIBUTING.md](CONTRIBUTING.md) before changing the engine or player.
 
+ポートを使う前に、`lsof -iTCP:<port> -sTCP:LISTEN` で使用中かどうかを確認してください。単体で動くゲームは `site/index.html` です。`pnpm test:demo` では、CI でバージョンを固定した Linux Chromium イメージを使い、パソコンとスマートフォンのスクリーンショットを比較します。エンジンやプレイヤーを変更する前に [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
+
 `pnpm check` で Biome、ビルド、厳格な型チェック、Vitest のカバレッジ、配布用パッケージを確認します。`TEST_PORT=8626 pnpm test:demo` で Playwright の操作テストと axe の検査を実行し、CI の Linux 環境ではパソコンとスマートフォンのスクリーンショットも比較します。
 
 ## Contributing / 貢献
 
 Bug reports and pull requests are welcome in the [issues](https://github.com/johnmorrisdotca/jirai/issues). See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the [Security policy](SECURITY.md).
 
+[Issue](https://github.com/johnmorrisdotca/jirai/issues) での不具合報告や、プルリクエストを歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md)、[行動規範](CODE_OF_CONDUCT.md)、[セキュリティポリシー](SECURITY.md) をご覧ください。
+
 ## Changes / 変更履歴
 
 Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.0, adds French to the player's words.
 
+各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.6.0 では、プレイヤーの表示にフランス語が加わりました。
+
 ## Licence / ライセンス
 
 [MIT](LICENSE) © John Morris. No third-party puzzle boards or artwork are included.
+
+ライセンスは [MIT](LICENSE) です。著作権者は上記のとおりです。第三者のパズル盤やイラストは含まれていません。

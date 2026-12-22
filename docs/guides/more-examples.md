@@ -11,6 +11,8 @@ description: Recipes for generating, saving and displaying a field / 盤の生�
 
 Four levels step up in size and mine share, on every rule and outline; a shaped board keeps the level's share of mines over the cells it has left. `hugeSettings` is the same on a field of four times the area.
 
+どのルールと形でも、4つのレベルが上がるにつれて盤が大きくなり、地雷の割合も増えます。形に合わせてマスを取り除いた盤では、残ったマスに対してレベルごとの地雷の割合を保ちます。`hugeSettings` は、面積が4倍の盤でも同じように設定します。
+
 ```ts
 import { hugeSettings, levelSettings } from "@johnmorrisdotca/jirai";
 
@@ -29,6 +31,8 @@ console.log(hugeSettings("hard"));
 
 `makeBoard` deals at a first cell; with `noGuess` it returns only a board its solver can finish. `measureBoard` grades it with the same deductions the hints use, so levels can be put in order.
 
+`makeBoard` は最初に開くマスを指定して盤を作ります。`noGuess` を有効にすると、推論処理で解き切れる盤だけを返します。`measureBoard` はヒントと同じ推論を使って難しさを測るので、レベルを難しい順に並べられます。
+
 ```ts
 import { DEFAULT_SETTINGS, isSolvable, makeBoard, measureBoard } from "@johnmorrisdotca/jirai";
 
@@ -46,6 +50,8 @@ score 27.2, depth 10, solvable true
 ### Who touches whom / どのマスが隣り合うか
 
 The rule sets differ only in which cells a number counts. `neighbours` says, for any cell, which cells those are.
+
+ルールによる違いは、数字がどのマスを数えるかだけです。`neighbours` は、指定したマスの隣にあたるマスを返します。
 
 ```ts
 import { DEFAULT_SETTINGS, neighbours } from "@johnmorrisdotca/jirai";
@@ -66,6 +72,8 @@ wrap       cell 40: 8 neighbours; cell 0: 8 neighbours
 
 A saved game is the settings and the moves, not an answer anybody could edit. Reading it replays every move under the rules, so a record that is not a game is `null`.
 
+ゲームの保存では、誰でも書き換えられる答えの代わりに、設定と手順を記録します。読み込むとルールに沿ってすべての手を再生し、ゲームとして成り立たない記録には `null` を返します。
+
 ```ts
 import { DEFAULT_SETTINGS, gameFromProgress, gameProgress, newGame, play } from "@johnmorrisdotca/jirai";
 
@@ -85,6 +93,8 @@ playing null null
 
 `dailySeed` is the same seed for everyone on a date (UTC), per rule set, so a site can offer a daily field with nothing stored.
 
+`dailySeed` は、UTC の日付とルールが同じなら誰にでも同じシードを返します。サイト側で何も保存せずに日替わりの盤を提供できます。
+
 ```ts
 import { dailySeed } from "@johnmorrisdotca/jirai";
 
@@ -98,6 +108,8 @@ console.log(dailySeed("2026-10-01"), dailySeed("2026-10-01", "hex"), dailySeed("
 ### Draw it yourself / 自分で描画する
 
 `boardModel` is the board as row-major labelled cells with no DOM, for a page that draws its own. Each cell says where it is, what it reads aloud and what state it is in.
+
+`boardModel` は、独自に描画するページ向けに、DOM を使わずラベル付きのマスを行順に並べて盤を表します。各マスには、位置、読み上げる内容、状態が入っています。
 
 ```ts
 import { DEFAULT_SETTINGS, newGame, play } from "@johnmorrisdotca/jirai";
@@ -146,6 +158,8 @@ if (kept) board.load({ ...DEFAULT_SETTINGS, grid: "wrap", seed: 7 }, kept);   //
 
 The player is themed by custom properties, and `material` and `pieces` change how the cells and markers look, never the rules.
 
+プレイヤーのテーマは CSS のカスタムプロパティで変えられます。`material` と `pieces` が変えるのはマスと印の見た目だけで、ルールは変わりません。
+
 ```css
 jirai-board .jr-root[data-material] {   /* as specific as the material's own rule, so that it wins */
   --jr-cover: #cfd8dc;
@@ -159,6 +173,8 @@ jirai-board .jr-root[data-material] {   /* as specific as the material's own rul
 ### A player from a script / スクリプトからプレイヤーを表示する
 
 Mount a player into any element. The first reveal asks the module worker to deal the board, so serve the package over HTTP and allow same-origin module workers in your content security policy.
+
+好きな要素にプレイヤーをマウントできます。最初にマスを開くとモジュールワーカーに盤の生成を頼むので、パッケージは HTTP で配信し、コンテンツセキュリティポリシーで同じオリジンのモジュールワーカーを許可してください。
 
 ```ts no-run
 import { DEFAULT_SETTINGS } from "@johnmorrisdotca/jirai";
@@ -180,6 +196,20 @@ board.destroy();
 
 The handle also provides `game()`, `progress()`, `play(cell, mark?)`, `hint()`, and `load(settings, progress?)`. Set `controls: false` when your page supplies its own controls and status. Change options with `set`; call `destroy` when the host is removed.
 
+戻り値のハンドルでは、`game()`、`progress()`、`play(cell, mark?)`、`hint()`、`load(settings, progress?)` も使えます。ページで独自の操作ボタンや状況表示を用意する場合は、`controls: false` にします。オプションは `set` で変え、表示先の要素を取り除くときは `destroy` を呼びます。
+
 ### The React component / React コンポーネント
 
 The optional React entry exports `JiraiBoard` from `@johnmorrisdotca/jirai/react`; React is an optional peer dependency. Its options are read when mounted. Use a new React `key` to start with a different settings object.
+
+任意で使える React 用エントリーポイント `@johnmorrisdotca/jirai/react` は、`JiraiBoard` をエクスポートします。React は任意のピア依存関係です。オプションはマウント時に読み込まれます。別の設定オブジェクトで始めるには、新しい React の `key` を指定します。
+
+### Embed builder / 埋め込みビルダー
+
+[Build a minefield](https://johnmorrisdotca.github.io/jirai/builder.html), preview it and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. The setup is kept in the URL; the embed reads no browser storage.
+
+[盤を作り](https://johnmorrisdotca.github.io/jirai/builder.html)、プレビューを確認して、要素、iframe、モジュール、React 19、Vue、Svelte、Angular、HTML、URL のいずれかの形式でコードをコピーできます。設定は URL に入り、埋め込みはブラウザーの保存領域を読みません。
+
+`<jirai-board cols="9" rows="9" daily="2026-10-09" size="medium" theme="auto">` uses a UTC daily seed. The same date, rules **and first opened cell** give the same field; the safe-opening rule still chooses the board after the first reveal. `size` is `small` (320px), `medium` (480px) or `large` (640px); `width` above 60 is a pixel width. Old `width="9" height="9"` cell dimensions remain supported. See [the embed guide](../embeds.md) for reflected properties, host options, events and validation.
+
+`<jirai-board cols="9" rows="9" daily="2026-10-09" size="medium" theme="auto">` は UTC の日付を使うシードで盤を作ります。日付、ルール、**最初に開くマス**が同じなら、同じ盤になります。最初のマスを開いたあと、安全な開始位置のルールに沿って盤が決まります。`size` は `small`（320px）、`medium`（480px）、`large`（640px）から選べます。`width` が60を超えると、ピクセル単位の幅になります。マス数を指定する以前の `width="9" height="9"` も使えます。属性と連動するプロパティ、設置先の設定、イベント、入力の検証は [埋め込みガイド](../embeds.md) をご覧ください。
