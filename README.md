@@ -85,7 +85,7 @@ const board = makeOrthogonalBoard(settings, 40); // counts only edge-sharing nei
 ## Features / 機能
 
 - **Four rule sets:** square grids count eight neighbours, orthogonal grids count four, hex grids count six axial neighbours, and wraparound grids join opposite square edges.
-  **4種類のルール。** 正方形の盤では隣の8マス、四近傍では上下左右の4マス、六角形の盤では6方向に接するマスを数えます。端がつながる盤では、正方形のマスでできた盤の向かい合う端がつながります。
+  **4種類のルール。** 正方形の盤では隣の8マス、四近傍では上下左右の4マス、六角形の盤では軸座標で隣り合う6マスを数えます。端がつながる盤では、正方形のマスでできた盤の向かい合う端がつながります。
 - **Board outlines:** rectangles, hearts, stars and hexagon outlines. Shaped boards have cut-outs; wraparound works with rectangles.
   **盤の形。** 長方形、ハート、星、六角形の輪郭から選べます。長方形以外の形では一部のマスが取り除かれます。端がつながるのは長方形の盤です。
 - **A fair first move:** choose a safe first cell or a clear opening with all its neighbours safe.
@@ -366,7 +366,7 @@ console.log(hint);
 
 A no-guess field can be finished by deduction alone, so a bot needs no luck: ask for a hint, open what is safe, flag what is a mine, and repeat. A medium field and a hex star at the hard level are both cleared.
 
-推測なしで解ける盤なら、プログラムも運に頼らずに解けます。ヒントを求め、安全なマスを開き、地雷のマスに旗を付ける手順を繰り返します。中級の盤も、上級の六角形のマスでできた星型の盤もクリアできます。
+推測なしで解ける盤なら、プログラムも運に頼らずに解けます。ヒントを求め、安全なマスを開き、地雷のマスに旗を付ける手順を繰り返します。中級の盤も、六角形のマスでできた上級の星型の盤もクリアできます。
 
 ```ts
 import { DEFAULT_SETTINGS, gameProgress, hintFor, levelSettings, newGame, play, visibleGame } from "@johnmorrisdotca/jirai";
