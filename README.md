@@ -5,6 +5,9 @@
 <p align="center"><strong>Every number is a clue.</strong><br>
 Minesweeper across four-neighbour, eight-neighbour, hexagonal and wraparound grids. Choose a shape, lay a seeded field, and clear it with deductions you can trust.</p>
 
+<p align="center" lang="ja"><strong>どの数字も手がかりです。</strong><br>
+四近傍、八近傍、六角形、端がつながる盤で遊べるマインスイーパーです。形を選び、シードから盤を作り、確かな推論で解いていきます。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/jirai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/jirai/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/jirai"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/jirai?color=2f5d4a"></a>
@@ -17,6 +20,8 @@ Minesweeper across four-neighbour, eight-neighbour, hexagonal and wraparound gri
 
 <p align="center"><a href="https://johnmorrisdotca.github.io/jirai/"><strong>Play Jirai →</strong></a> · <a href="https://johnmorrisdotca.github.io/jirai/docs/">Documentation</a> · <a href="https://johnmorrisdotca.github.io/jirai/docs/guides/getting-started.html">Getting started</a> · <a href="https://johnmorrisdotca.github.io/jirai/api.html">API reference</a></p>
 
+<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/jirai/"><strong>Jirai で遊ぶ →</strong></a> · <a href="https://johnmorrisdotca.github.io/jirai/docs/">ドキュメント</a> · <a href="https://johnmorrisdotca.github.io/jirai/docs/guides/getting-started.html">はじめに</a> · <a href="https://johnmorrisdotca.github.io/jirai/api.html">API リファレンス</a></p>
+
 <table align="center">
 <tr>
 <td align="center" valign="top">
@@ -25,6 +30,7 @@ Minesweeper across four-neighbour, eight-neighbour, hexagonal and wraparound gri
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the page header with the language chooser, the API reference link, five cloth patches and the Help switch, the Your field choices (board, shape, level, width, height, mines, no-guess, first opening, material, markers and seed), and the Hexagonal field on green felt: a nine by nine board of hexagons on a wooden tray with the opened cells showing blue and green number clues, the counters Mines left 10, Time 0:00 and Moves 1, and the Start over, Open, Hint and Just the board buttons" width="600">
 </picture>
 <br><em>The demo on a desk: a hexagonal field, opened at its middle.</em>
+<br><em lang="ja">パソコンでのデモ画面です。六角形の盤の中央を開いています。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -32,13 +38,16 @@ Minesweeper across four-neighbour, eight-neighbour, hexagonal and wraparound gri
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese: an orthogonal nine by nine field with opened cells and number clues, the status line 数字を手がかりに、安全なマスをすべて開けましょう, the buttons やり直す, 開く, ヒント and 盤だけ, and the start of the rules under it" width="190">
 </picture>
 <br><em>On a phone, in Japanese, in the device's light or dark.</em>
+<br><em lang="ja">スマートフォンでの日本語の画面です。端末のライト・ダーク設定に合わせて表示します。</em>
 </td>
 </tr>
 </table>
 
 Jirai is a Minesweeper rules engine and player for TypeScript and JavaScript. The core is plain functions; drawing, browser controls, a custom element and an optional React wrapper are separate imports. The package has no runtime dependencies and needs Node 22 or a modern browser.
 
-## In 30 seconds
+Jirai は TypeScript と JavaScript 向けのマインスイーパーのルールエンジンとプレイヤーです。中核はふつうの関数で、描画、ブラウザーでの操作、カスタム要素、任意の React ラッパーは別々に読み込みます。実行時の依存関係はなく、Node 22 または最近のブラウザーが必要です。
+
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/jirai
@@ -54,6 +63,8 @@ const hint = hintFor(visibleGame(game));          // certain safe cells/mines fr
 
 For a dedicated four-neighbour variant, its entry fixes the topology for you:
 
+四近傍だけを使うなら、専用のエントリーポイントで近傍のルールが固定されます。
+
 ```ts
 import { makeOrthogonalBoard, newOrthogonalGame } from "@johnmorrisdotca/jirai/orthogonal";
 
@@ -62,27 +73,41 @@ const game = newOrthogonalGame(settings);
 const board = makeOrthogonalBoard(settings, 40); // counts only edge-sharing neighbours
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Puzzle and game sites** that want Minesweeper with boards a player can trust: seeded fields that deal the same everywhere, a safe opening, verified no-guess deals, and the words in English, Japanese and French.
+  **パズルやゲームのサイト**で、安心して遊べるマインスイーパーを提供したい方に。同じシードからどこでも同じ盤を作れます。最初の一手は安全で、推測なしで解けることを確かめた盤も作れます。表示は英語、日本語、フランス語に対応しています。
 - **Developers of other front ends** who want the rules, the dealer and the deduction solver as plain functions, with no DOM, and their own drawing on top.
+  **独自の画面を作る開発者**に。ルール、盤の生成、推論で解く処理を、DOM を使わないふつうの関数として使えます。描画は自分で作れます。
 - **Players and teachers** who want to learn why a cell is safe: the hints explain the deduction that proves it, and a level steps up a measured difficulty.
+  **プレイヤーや教える方**に。そのマスがなぜ安全なのかを学べます。ヒントが理由を説明し、レベルが上がるごとに、数値で測った難しさも上がります。
 
-## Features
+## Features / 機能
 
 - **Four rule sets:** square grids count eight neighbours, orthogonal grids count four, hex grids count six axial neighbours, and wraparound grids join opposite square edges.
+  **4種類のルール。** 正方形の盤では隣の8マス、四近傍では上下左右の4マス、六角形の盤では軸座標で隣り合う6マスを数えます。端がつながる盤は正方形のマスでできていて、向かい合う端がつながります。
 - **Board outlines:** rectangles, hearts, stars and hexagon outlines. Shaped boards have cut-outs; wraparound works with rectangles.
+  **盤の形。** 長方形、ハート、星、六角形の輪郭から選べます。長方形以外の形では一部のマスが取り除かれます。端がつながるのは長方形の盤だけです。
 - **A fair first move:** choose a safe first cell or a clear opening with all its neighbours safe.
+  **安全な最初の一手。** 最初の1マスだけを安全にするか、周りのマスもすべて安全にするかを選べます。
 - **Four levels:** easy (9×9, 10 mines), medium (16×16, 40), hard (30×16, 99) and extra-hard (40×24, 240), on every rule and outline. The old names `beginner`, `intermediate` and `expert` still work and mean easy, medium and hard.
+  **4つのレベル。** どのルールと形でも、初級（9×9、地雷10個）、中級（16×16、地雷40個）、上級（30×16、地雷99個）、超上級（40×24、地雷240個）を選べます。以前の名前も使えます。`beginner` は初級、`intermediate` は中級、`expert` は上級です。
 - **Verified no-guess deals:** optional deduction-only dealing accepts a board only when the solver proves every safe cell from the opening, even at extra-hard's 25% mines. It throws `GenerationError` when the bounded search cannot prove one.
+  **推測なしで解けると確かめた盤。** この設定を選ぶと、超上級でマスの25%が地雷でも、最初に開いた場所から推論ですべての安全なマスがわかる盤だけを返します。探索の上限内にそのような盤を見つけられないと、`GenerationError` が発生します。
 - **Fixed seeded fields:** after the opening, mines never move. A seed and settings reproduce the same deal.
+  **シードで盤を再現。** 最初にマスを開いたあとは地雷が動きません。シードと設定から同じ盤を再現できます。
 - **Familiar play:** reveal, flag, question-mark, chord, flood-open, explained hint, timer, undo by saved replay, and a just-the-board dialog.
+  **おなじみの遊び方。** マスを開く、旗や疑問符を付ける、旗の数が合えば周囲を開く、空きマスから続けて開くといった操作ができます。理由付きのヒント、タイマー、保存した手順の再生で一手戻す機能、「盤だけ」のダイアログもあります。
 - **Accessible controls:** keyboard navigation, pointer and touch, long press to mark, English, Japanese and French strings, and board labels read by assistive technology.
+  **使いやすい操作。** キーボードでの移動、ポインターとタッチでの操作、長押しで印を付ける操作に対応しています。表示は英語、日本語、フランス語から選べ、盤のラベルは支援技術で読み上げられます。
 - **Materials and markers:** ivory, wood or slate; flags, stones or flowers. Host CSS can replace the palette.
+  **盤の素材と印。** 素材は象牙色、木、石板から、印は旗、石、花から選べます。組み込み先の CSS で配色を変えられます。
 
-### What's in it
+### What's in it / 画面で見る機能
 
 Each picture is the real player, drawn by the package and taken from [the demo](https://johnmorrisdotca.github.io/jirai/) with `pnpm screenshots:readme`, in light and dark. Every field is the same seed, opened at the same cell, so the pictures are the same each run.
+
+どの画像も、このパッケージが描く実際のプレイヤーを [デモ](https://johnmorrisdotca.github.io/jirai/) で表示し、`pnpm screenshots:readme` でライト・ダークの両方を撮影したものです。どの盤もシードが同じで、同じマスを最初に開くため、撮影するたびに同じ画像になります。
 
 <table>
 <tr>
@@ -92,6 +117,7 @@ Each picture is the real player, drawn by the package and taken from [the demo](
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/square-desk-light.webp" alt="A nine by nine square field on a wooden tray on a desk, opened at its middle cell, with blue, green and red number clues, the counters Mines left 10, Time 0:00 and Moves 1, and the Start over, Open, Hint and Just the board buttons" width="360">
 </picture>
 <br><em><strong>Square.</strong> A number counts the eight cells around it.</em>
+<br><em lang="ja"><strong>正方形。</strong> 数字は周りの8マスを数えます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -99,6 +125,7 @@ Each picture is the real player, drawn by the package and taken from [the demo](
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/orthogonal-desk-light.webp" alt="A nine by nine orthogonal field on a desk, opened at its middle cell: the opened patch is larger and the clues are fewer, the title Orthogonal field and the counters Mines left 10" width="360">
 </picture>
 <br><em><strong>Orthogonal.</strong> A number counts only the four cells that share an edge.</em>
+<br><em lang="ja"><strong>四近傍。</strong> 数字は辺を共有する上下左右の4マスだけを数えます。</em>
 </td>
 </tr>
 <tr>
@@ -108,6 +135,7 @@ Each picture is the real player, drawn by the package and taken from [the demo](
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/hex-desk-light.webp" alt="A nine by nine hexagonal field on a desk: rows of hexagons offset along a slanting parallelogram, opened at its middle with blue and green clues, titled Hexagonal field" width="360">
 </picture>
 <br><em><strong>Hexagonal.</strong> A number counts the six cells around a hexagon.</em>
+<br><em lang="ja"><strong>六角形。</strong> 数字は六角形の周りの6マスを数えます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -115,6 +143,7 @@ Each picture is the real player, drawn by the package and taken from [the demo](
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/wraparound-desk-light.webp" alt="A nine by nine wraparound field on a desk, opened at its middle, with clues along its edges that count cells on the opposite edge, titled Wraparound field" width="360">
 </picture>
 <br><em><strong>Wraparound.</strong> Opposite edges join, so a clue on an edge counts across it.</em>
+<br><em lang="ja"><strong>端がつながる盤。</strong> 向かい合う端がつながるので、端の数字は反対側にある隣のマスも数えます。</em>
 </td>
 </tr>
 <tr>
@@ -124,6 +153,7 @@ Each picture is the real player, drawn by the package and taken from [the demo](
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/heart-desk-light.webp" alt="A heart-shaped sixteen by sixteen field on a desk, made of square cells with the cut-out corners missing, opened in its middle, with many number clues and the counters Mines left 27" width="360">
 </picture>
 <br><em><strong>A heart.</strong> Outlines cut cells out of the field: a heart, a star or a hexagon, with the level's share of mines.</em>
+<br><em lang="ja"><strong>ハート。</strong> マスの一部を取り除いてハート、星、六角形の輪郭を作り、地雷の割合はレベルに合わせます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -131,6 +161,7 @@ Each picture is the real player, drawn by the package and taken from [the demo](
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/star-desk-light.webp" alt="A star-shaped sixteen by sixteen orthogonal field on a desk, a five-pointed star of square cells with its points cut out of the rectangle, opened in its middle, with the counters Mines left 14" width="360">
 </picture>
 <br><em><strong>A star.</strong> Shaped boards work on every rule; here the four-neighbour rule.</em>
+<br><em lang="ja"><strong>星。</strong> どのルールでも形を変えられます。ここでは四近傍のルールを使っています。</em>
 </td>
 </tr>
 <tr>
@@ -140,6 +171,7 @@ Each picture is the real player, drawn by the package and taken from [the demo](
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/hint-desk-light.webp" alt="A nine by nine square field on a desk after the Hint button: one cell is outlined in pale green, and the status line says This cell is safe. The neighbouring count settles it." width="360">
 </picture>
 <br><em><strong>The explained hint.</strong> The cell is outlined and the line says why it is certain.</em>
+<br><em lang="ja"><strong>理由付きのヒント。</strong> 対象のマスが枠で囲まれ、なぜ確実にわかるのかがメッセージに表示されます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -147,13 +179,14 @@ Each picture is the real player, drawn by the package and taken from [the demo](
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jirai/main/docs/images/slate-flowers-phone-light.webp" alt="A nine by nine field on a phone in the slate material with flowers as markers: dark grey cells with white numbers, three flowers marking covered cells, the counters Mines left 8, Time 0:00 and Moves 3, the status line, the buttons Start over, Open, Hint and Just the board, and the line of help under them" width="240">
 </picture>
 <br><em><strong>On a phone.</strong> Slate with flowers; a tap opens, and a long press or the Open button marks.</em>
+<br><em lang="ja"><strong>スマートフォンでの画面。</strong> 石板に花の印を合わせています。タップでマスを開き、長押しか「開く」ボタンで印を付けます。</em>
 </td>
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install minesweeper@npm:@johnmorrisdotca/jirai
@@ -164,7 +197,7 @@ import { newGame } from "minesweeper";
 console.log(newGame({width:3,height:3,mines:1,grid:"square",noGuess:false,opening:"safe",seed:42}).status);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/jirai
@@ -174,33 +207,13 @@ yarn add @johnmorrisdotca/jirai
 
 It is ES modules only, with its types included, and needs Node 22 or later outside a browser. A page with no bundler loads the tag from a CDN (`@0` is the major version).
 
-### A player from a script
+ES モジュール専用で、型定義が付いています。ブラウザー以外では Node 22 以降が必要です。バンドラーを使わないページでは、タグを CDN から読み込みます（`@0` はメジャーバージョンです）。
 
-Mount a player into any element. The first reveal asks the module worker to deal the board, so serve the package over HTTP and allow same-origin module workers in your content security policy.
-
-```ts no-run
-import { DEFAULT_SETTINGS } from "@johnmorrisdotca/jirai";
-import { mountJirai } from "@johnmorrisdotca/jirai/play";
-
-const board = mountJirai(document.querySelector<HTMLElement>("#game")!, {
-  settings: { ...DEFAULT_SETTINGS, grid: "orthogonal", seed: 7 },
-  material: "wood",
-  pieces: "stones",
-  language: "en",
-  onChange(game) { localStorage.setItem("jirai", board.progress()); },
-  onFinish(game) { console.log(game.status, game.helped); },
-  onError(error) { console.error(error); },
-});
-board.set({ material: "slate", language: "ja" });
-board.restart();
-board.destroy();
-```
-
-The handle also provides `game()`, `progress()`, `play(cell, mark?)`, `hint()`, and `load(settings, progress?)`. Set `controls: false` when your page supplies its own controls and status. Change options with `set`; call `destroy` when the host is removed.
-
-### The tag
+### The tag / カスタム要素
 
 Use the custom element without a mount call:
+
+マウント用の関数を呼ばずにカスタム要素を使えます。
 
 ```html
 <script type="module">
@@ -213,13 +226,13 @@ Use the custom element without a mount call:
 
 The tag reads `width`, `height`, `mines`, `seed`, `grid`, `shape`, `no-guess`, `material`, `pieces` and `lang`, and mounts again when one changes; the first opening is the default (`clear`), and `jirai-error` is the event it fires when a field cannot be dealt.
 
-### The React component
+タグは `width`、`height`、`mines`、`seed`、`grid`、`shape`、`no-guess`、`material`、`pieces`、`lang` を読み取り、どれかが変わるとマウントし直します。最初に開く範囲は既定の `clear` です。盤を作れなかった場合は `jirai-error` イベントが発生します。
 
-The optional React entry exports `JiraiBoard` from `@johnmorrisdotca/jirai/react`; React is an optional peer dependency. Its options are read when mounted. Use a new React `key` to start with a different settings object.
-
-### In a framework
+### In a framework / フレームワークで使う
 
 Two ways: the `<jirai-board>` tag, which every framework can carry, and `JiraiBoard`, the React component. The player deals a board in a module worker, so the page must be served over HTTP.
+
+どのフレームワークでも使える `<jirai-board>` タグと、React コンポーネントの `JiraiBoard` の2つの方法があります。プレイヤーはモジュールワーカーで盤を作るので、ページは HTTP で配信する必要があります。
 
 #### React
 
@@ -235,6 +248,8 @@ export function Game({ seed }) {
 #### Vue
 
 Vue needs to be told that `jirai-board` is a custom element, a compiler option.
+
+Vue では、`jirai-board` がカスタム要素であることをコンパイラーの設定で指定します。
 
 ```vue
 <script setup>
@@ -280,19 +295,17 @@ import "@johnmorrisdotca/jirai/element/define";
 export class GameComponent {}
 ```
 
-### Embed builder
-
-[Build a minefield](https://johnmorrisdotca.github.io/jirai/builder.html), preview it and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. The setup is kept in the URL; the embed reads no browser storage.
-
-`<jirai-board cols="9" rows="9" daily="2026-10-09" size="medium" theme="auto">` uses a UTC daily seed. The same date, rules **and first opened cell** give the same field; the safe-opening rule still chooses the board after the first reveal. `size` is `small` (320px), `medium` (480px) or `large` (640px); `width` above 60 is a pixel width. Old `width="9" height="9"` cell dimensions remain supported. See [the embed guide](docs/embeds.md) for reflected properties, host options, events and validation.
-
-## Examples
+## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
 
-### A game on a page with no script of your own
+どの例もそれだけで完結しているので、コピーすればそのまま動きます。TypeScript の例は CI でビルド済みのパッケージを使って実行し（`pnpm test:readme`）、動くことを確かめています。掲載した出力は実行時に表示されるものです。
+
+### A game on a page with no script of your own / 自分でスクリプトを書かずにページで遊ぶ
 
 Save this as a file, serve it over HTTP (the player deals in a module worker, which a `file:` page cannot load) and open it: a hexagonal field, dealt from a seed that is proved to need no guess.
+
+ファイルとして保存し、HTTP で配信してから開いてください。プレイヤーはモジュールワーカーで盤を作るため、`file:` で開いたページでは読み込めません。シードから六角形の盤を作り、推測なしで解けることを確かめています。
 
 ```html
 <!doctype html>
@@ -302,9 +315,11 @@ Save this as a file, serve it over HTTP (the player deals in a module worker, wh
 <jirai-board width="12" height="12" mines="22" seed="2026" grid="hex" material="wood" pieces="flowers"></jirai-board>
 ```
 
-### The first move deals the board
+### The first move deals the board / 最初の一手で盤が決まる
 
 `newGame` makes a ready game with no mines in it. The first reveal deals the seeded field, with that cell and, by default, its neighbours safe, so nobody loses on the first move.
+
+`newGame` は、まだ地雷を置いていない開始前のゲームを作ります。最初にマスを開くと、シードから盤が作られます。最初のマスは安全で、既定では周りのマスも安全なので、最初の一手で負けることはありません。
 
 ```ts
 import { DEFAULT_SETTINGS, newGame, play } from "@johnmorrisdotca/jirai";
@@ -322,9 +337,11 @@ playing dealt around cell 40 with 10 mines
 true
 ```
 
-### A hint that proves its answer
+### A hint that proves its answer / 理由がわかるヒント
 
 `hintFor` reads only what is opened, never the hidden mines, and says which cells are certain, and from which clue. Flags are marks and never evidence.
+
+`hintFor` は開いたマスだけを読み、どのマスについて確実にわかるか、どの数字が手がかりかを示します。隠れた地雷は参照せず、旗は印として扱い、推論の根拠には使いません。
 
 ```ts
 import { DEFAULT_SETTINGS, hintFor, newGame, play, visibleGame } from "@johnmorrisdotca/jirai";
@@ -345,9 +362,11 @@ console.log(hint);
 }
 ```
 
-### Solve a field with nothing but hints
+### Solve a field with nothing but hints / ヒントだけで盤を解く
 
 A no-guess field can be finished by deduction alone, so a bot needs no luck: ask for a hint, open what is safe, flag what is a mine, and repeat. A medium field and a hex star at the hard level are both cleared.
+
+推測なしで解ける盤なら、プログラムも運に頼らずに解けます。ヒントを求め、安全なマスを開き、地雷のマスに旗を付ける手順を繰り返します。中級の盤も、六角形のマスでできた上級の星型の盤もクリアできます。
 
 ```ts
 import { DEFAULT_SETTINGS, gameProgress, hintFor, levelSettings, newGame, play, visibleGame } from "@johnmorrisdotca/jirai";
@@ -373,325 +392,158 @@ square won after 51 hints and 77 moves; saved in 2334 characters
 hex star won after 34 hints and 50 moves; saved in 1601 characters
 ```
 
-### Levels, outlines and huge fields
+## Rules and settings / ルールと設定
 
-Four levels step up in size and mine share, on every rule and outline; a shaped board keeps the level's share of mines over the cells it has left. `hugeSettings` is the same on a field of four times the area.
-
-```ts
-import { hugeSettings, levelSettings } from "@johnmorrisdotca/jirai";
-
-console.log(levelSettings("hard"));
-console.log(levelSettings("extra-hard", { grid: "hex", shape: "star" }));
-console.log(hugeSettings("hard"));
-```
-
-```text
-{ width: 30, height: 16, mines: 99 }
-{ width: 40, height: 24, mines: 85 }
-{ width: 32, height: 32, mines: 211 }
-```
-
-### Deal a field and check it
-
-`makeBoard` deals at a first cell; with `noGuess` it returns only a board its solver can finish. `measureBoard` grades it with the same deductions the hints use, so levels can be put in order.
-
-```ts
-import { DEFAULT_SETTINGS, isSolvable, makeBoard, measureBoard } from "@johnmorrisdotca/jirai";
-
-const board = makeBoard({ ...DEFAULT_SETTINGS, noGuess: true, seed: 7 }, 40);
-console.log(isSolvable(board), board.mines.filter(Boolean).length, "mines; dealt on attempt", board.attempt);
-const grade = measureBoard(board);
-console.log(`score ${grade.score}, depth ${grade.depth}, solvable ${grade.solvable}`);
-```
-
-```text
-true 10 mines; dealt on attempt 0
-score 27.2, depth 10, solvable true
-```
-
-### Who touches whom
-
-The rule sets differ only in which cells a number counts. `neighbours` says, for any cell, which cells those are.
-
-```ts
-import { DEFAULT_SETTINGS, neighbours } from "@johnmorrisdotca/jirai";
-
-for (const grid of ["square", "orthogonal", "hex", "wrap"] as const) {
-  console.log(grid.padEnd(10), "cell 40:", neighbours({ ...DEFAULT_SETTINGS, grid }, 40).length, "neighbours; cell 0:", neighbours({ ...DEFAULT_SETTINGS, grid }, 0).length);
-}
-```
-
-```text
-square     cell 40: 8 neighbours; cell 0: 3 neighbours
-orthogonal cell 40: 4 neighbours; cell 0: 2 neighbours
-hex        cell 40: 6 neighbours; cell 0: 2 neighbours
-wrap       cell 40: 8 neighbours; cell 0: 8 neighbours
-```
-
-### Keep a game and read it back
-
-A saved game is the settings and the moves, not an answer anybody could edit. Reading it replays every move under the rules, so a record that is not a game is `null`.
-
-```ts
-import { DEFAULT_SETTINGS, gameFromProgress, gameProgress, newGame, play } from "@johnmorrisdotca/jirai";
-
-let game = newGame({ ...DEFAULT_SETTINGS, seed: 42 });
-game = play(game, { kind: "reveal", cell: 40 });
-const saved = gameProgress(game);
-console.log(saved);
-console.log(gameFromProgress(saved)?.status, gameFromProgress("not a game"), gameFromProgress(saved.slice(0, 60)));
-```
-
-```text
-{"version":1,"settings":{"width":9,"height":9,"mines":10,"grid":"square","noGuess":true,"opening":"clear","seed":42},"moves":[{"kind":"reveal","cell":40}],"helped":false}
-playing null null
-```
-
-### Today's field
-
-`dailySeed` is the same seed for everyone on a date (UTC), per rule set, so a site can offer a daily field with nothing stored.
-
-```ts
-import { dailySeed } from "@johnmorrisdotca/jirai";
-
-console.log(dailySeed("2026-10-01"), dailySeed("2026-10-01", "hex"), dailySeed("2026-10-01") === dailySeed("2026-10-01"));
-```
-
-```text
-1293497838 968579362 true
-```
-
-### Draw it yourself
-
-`boardModel` is the board as row-major labelled cells with no DOM, for a page that draws its own. Each cell says where it is, what it reads aloud and what state it is in.
-
-```ts
-import { DEFAULT_SETTINGS, newGame, play } from "@johnmorrisdotca/jirai";
-import { boardModel } from "@johnmorrisdotca/jirai/draw";
-
-const game = play(newGame({ ...DEFAULT_SETTINGS, seed: 42 }), { kind: "reveal", cell: 40 });
-const model = boardModel(game, {});
-console.log(model.width, "by", model.height, "=", model.cells.length, "cells");
-console.log(model.cells[40]);
-```
-
-```text
-9 by 9 = 81 cells
-{
-  cell: 40,
-  x: 4,
-  y: 4,
-  width: 1,
-  height: 1,
-  label: '5, 5: empty',
-  text: '',
-  kind: 'open',
-  hint: false
-}
-```
-
-### A player you steer from code
-
-```ts no-run
-import { DEFAULT_SETTINGS } from "@johnmorrisdotca/jirai";
-import { mountJirai } from "@johnmorrisdotca/jirai/play";
-
-const board = mountJirai(document.querySelector<HTMLElement>("#game")!, {
-  settings: { ...DEFAULT_SETTINGS, grid: "wrap", seed: 7 },
-  material: "slate",
-  pieces: "flowers",
-  language: "ja",
-  onChange: () => localStorage.setItem("jirai", board.progress()),     // keep the game as it is played
-  onFinish: (game) => console.log(game.status, game.helped),           // won or lost, and whether a hint was used
-});
-const kept = localStorage.getItem("jirai");
-if (kept) board.load({ ...DEFAULT_SETTINGS, grid: "wrap", seed: 7 }, kept);   // play a kept game back
-```
-
-### A look of your own
-
-The player is themed by custom properties, and `material` and `pieces` change how the cells and markers look, never the rules.
-
-```css
-jirai-board .jr-root[data-material] {   /* as specific as the material's own rule, so that it wins */
-  --jr-cover: #cfd8dc;
-  --jr-open: #eceff1;
-  --jr-ink: #263238;
-}
-```
-
-## Rules and settings
-
-| Setting | Values and limits |
+| Setting / 設定 | Values and limits / 値と上限 |
 | --- | --- |
-| `grid` | `square` (eight neighbours), `orthogonal` (four), `hex` (six), or `wrap` (eight; opposite edges join). |
-| `shape` | `rectangle`, `heart`, `star` or `hexagon`; non-rectangles require at least 9 rows and columns. Wraparound requires `rectangle`. |
-| `width`, `height` | 3–60 each, with at most 2,400 total cells. |
-| `mines` | At least one, fewer than active cells, and low enough to leave the selected opening. |
-| `noGuess` | If true, reject any deal the bounded deduction solver cannot finish from the opening. This proves the deal under this solver’s deductions, not a unique solution to every custom board. |
-| `opening` | `safe` protects the first cell; `clear` also protects its neighbours. |
-| `seed` | Integer from 0 through 4,294,967,295. A seed is interpreted together with all other settings and the first cell. |
-| `material`, `pieces`, `language` | `ivory`, `wood`, `slate`; `flags`, `stones`, `flowers`; `en`, `ja`. |
+| `grid` | `square` (eight neighbours), `orthogonal` (four), `hex` (six), or `wrap` (eight; opposite edges join).<br>`square`（隣は8マス）、`orthogonal`（4マス）、`hex`（6マス）、`wrap`（8マスで向かい合う端がつながります）のいずれかです。 |
+| `shape` | `rectangle`, `heart`, `star` or `hexagon`; non-rectangles require at least 9 rows and columns. Wraparound requires `rectangle`.<br>`rectangle`、`heart`、`star`、`hexagon` のいずれかです。長方形以外は縦横9マス以上が必要です。端がつながる盤には `rectangle` を指定します。 |
+| `width`, `height` | 3–60 each, with at most 2,400 total cells.<br>縦横それぞれ3〜60マス、全体で最大2,400マスです。 |
+| `mines` | At least one, fewer than active cells, and low enough to leave the selected opening.<br>1個以上、有効なマスの数より少なく、選んだ範囲を安全に開ける数にします。 |
+| `noGuess` | If true, reject any deal the bounded deduction solver cannot finish from the opening. This proves the deal under this solver’s deductions, not a unique solution to every custom board.<br>有効にすると、最初に開いた場所から、上限を設けた推論処理で解き切れる盤だけを採用します。確かめているのは、この処理の推論でその盤を解けることです。どんなカスタム盤にも答えが一つだけあると証明するわけではありません。 |
+| `opening` | `safe` protects the first cell; `clear` also protects its neighbours.<br>`safe` では最初のマスが、`clear` では周りのマスも安全です。 |
+| `seed` | Integer from 0 through 4,294,967,295. A seed is interpreted together with all other settings and the first cell.<br>0から4,294,967,295までの整数です。シードはほかのすべての設定と最初に開くマスと合わせて使います。 |
+| `material`, `pieces`, `language` | `ivory`, `wood`, `slate`; `flags`, `stones`, `flowers`; `en`, `ja`, `fr`. |
 
-## Levels
-
-| Level | Size | Mines | Mines per cell | Old name |
-| --- | --- | --- | --- | --- |
-| `easy` | 9×9 | 10 | 12% | `beginner` |
-| `medium` | 16×16 | 40 | 16% | `intermediate` |
-| `hard` | 30×16 | 99 | 21% | `expert` |
-| `extra-hard` | 40×24 | 240 | 25% | |
-
-`levelNamed(name)` returns the level a name means (`extra-hard` may also be written `extra hard`, `extra_hard` or `extraHard`) or `null`. `levelSettings(level, { grid, shape })` returns `{ width, height, mines }`: a rectangle gets the numbers above, and a heart, star or hexagon outline keeps the level's width and height and its share of mines over the cells that are left. `PRESETS` holds the four levels, the three old names, and `wide` (21×9, 24) and `tall` (9×21, 24).
-
-### Huge fields
-
-`hugeSettings(level, { grid, shape, size })` is the same four levels on a field of four times the area of the medium one: 32×32 (1,024 squares), or 48×24 or 24×48 (1,152; `HUGE_SIZES` lists them) with the level's own share of the mines, so a 32×32 has 126 mines at `easy`, 160 at `medium`, 211 at `hard` and 256 at `extra-hard`, and a heart, star or hexagon outline keeps the share over the squares it has left. They are the same fields as any other: seeded, a safe opening, and every one proved to need no guess, on all four rule sets and all four outlines (`src/huge.test.ts`, and the winning of 32×32 fields at easy and extra-hard by the explained hints alone).
-
-Measured on a Mac (20 cores, busy): dealing and proving a 32×32 takes a median of 3 ms at easy, 5 ms at medium, 11 ms at hard and 60 ms at extra-hard (the slowest of ten seeds 73 ms; 48×24 at extra-hard 54 ms median, 91 ms slowest); the orthogonal four-neighbour field, the hardest to finish, took 46 ms median and 87 ms slowest at 25%. The player deals in a worker, so the page is never held. A reveal or a flag on the 1,024-square board is answered in 4 ms of script on the desk and about 20 ms with the processor slowed fourfold, as a phone's is, and the next frame follows at once (36 ms with 2,400 squares, the most a field may have), so the board is plain buttons still and needs no canvas. The explained `hintFor` takes 8 ms on average and at most 43 ms late in a 32×32 extra-hard field (it was 51 and 400 before 0.4.0).
-
-```ts
-import { DEFAULT_SETTINGS, hugeSettings, newGame } from "@johnmorrisdotca/jirai";
-
-const game = newGame({ ...DEFAULT_SETTINGS, ...hugeSettings("hard"), seed: 7 }); // 32 × 32, 211 mines
-```
-
-```ts
-import { DEFAULT_SETTINGS, levelSettings, newGame } from "@johnmorrisdotca/jirai";
-
-const game = newGame({ ...DEFAULT_SETTINGS, ...levelSettings("extra-hard", { grid: "hex", shape: "star" }), grid: "hex", shape: "star", seed: 7 });
-```
-
-The levels step up a measured difficulty. `measureBoard(board)` solves a dealt board with the same deductions the hints use and reports its `density`, the share of cells proved by anything beyond one clue's count (`multiStep`), the longest chain of deductions (`depth`), the cells proved by each kind of reasoning, and a `score` (`100 × density + 100 × multiStep + depth ÷ 4`) that puts boards in order. It is not a prediction of how long a person takes. Mean score of 30 seeds, rectangles, opening in the middle:
-
-| Rule | easy | medium | hard | extra-hard |
-| --- | --- | --- | --- | --- |
-| square (8 neighbours) | 26 | 41 | 63 | 85 |
-| orthogonal (4) | 18 | 26 | 38 | 49 |
-| hexagonal (6) | 21 | 31 | 49 | 65 |
-| wraparound (8) | 25 | 41 | 67 | 96 |
-
-Orthogonal clues carry less information, so its numbers are smaller at every level; each level is still at least a quarter harder than the one before it on every rule.
-
-## Engine and saved games
-
-`newGame(settings)` returns an immutable ready game with no dealt mines. `play(game, move)` returns a new state; a move that cannot be made returns the original state. `visibleGame(game)` strips hidden mine locations. `hintFor(visibleGame)` reads only opened clues: flags are marks, never evidence. `makeBoard(settings, first, options?)` deals directly, and `isSolvable(board)` independently checks whether its deduction solver can finish. The solver runs the hint engine's deductions to a fixed point in one pass, and is tested to agree with `deduce` on every board.
-
-`gameProgress(game)` saves the settings and move history, not an unchecked answer. `gameFromProgress(code)` replays and validates the moves, returning `null` for invalid data. The original square, hex and wraparound games use version 1 records. Orthogonal games use version 2 with `variant: "orthogonal"`; `decodeOrthogonalGame` accepts only those records. Keep this distinction when storing old games.
-
-The full engine entry is `@johnmorrisdotca/jirai`; four-neighbour helpers are in `@johnmorrisdotca/jirai/orthogonal`. Drawing is `@johnmorrisdotca/jirai/draw`, browser play is `/play`, and the custom element is `/element` or `/element/define`. The [API guide](docs/API.md) lists the entries and public calls.
-
-## API
+## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/jirai/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/jirai/api.html) retains export anchors.
 
+[ドキュメント](https://johnmorrisdotca.github.io/jirai/docs/) には英語と日本語のガイド、ブラウザー内検索、動作を確認した使用例があります。[API 目次](https://johnmorrisdotca.github.io/jirai/api.html) では各エクスポートへのアンカーを引き続き使えます。
+
 Every export of every entry point is in the [API reference](https://johnmorrisdotca.github.io/jirai/api.html), made from the source when the demo is built, and the [API guide](docs/API.md) lists the entries and public calls in prose.
 
-### Entry points
+[API リファレンス](https://johnmorrisdotca.github.io/jirai/api.html) はデモのビルド時にソースから作られ、すべてのエントリーポイントのエクスポートを収録しています。[API ガイド](docs/API.md) ではエントリーポイントと公開関数を文章で説明しています。
 
-| Import | What it holds |
+### Guides / ガイド
+
+| Guide / ガイド | What it covers / 内容 |
 | --- | --- |
-| `@johnmorrisdotca/jirai` | The rules engine, grid and shape utilities, levels, the dealer and solver, hints and saved progress |
-| `@johnmorrisdotca/jirai/orthogonal` | The explicit four-neighbour game, board, hint and version-2 save helpers |
-| `@johnmorrisdotca/jirai/draw` | `boardModel`, `JIRAI_STYLE` and the drawing model types |
-| `@johnmorrisdotca/jirai/play` | `mountJirai` and the player's types and options |
-| `@johnmorrisdotca/jirai/element` | `JiraiElement` and `defineJirai`, which registers nothing until called |
-| `@johnmorrisdotca/jirai/element/define` | Defines `<jirai-board>` by being imported |
-| `@johnmorrisdotca/jirai/react` | The optional `JiraiBoard` component; React is an optional peer |
+| [Getting started / はじめに](docs/guides/getting-started.md) | Play a first move and choose an import.<br>最初の一手を打ち、エントリーポイントを選びます。 |
+| [More examples / その他の使用例](docs/guides/more-examples.md) | Generate, save and display a field.<br>盤を生成し、保存して、表示します。 |
+| [Field reference / 盤のリファレンス](docs/guides/field-reference.md) | Read about levels, saved games and generation limits.<br>レベル、ゲームの保存、生成の上限を確認します。 |
+| [Grids and levels / 近傍とレベル](docs/guides/grids-and-levels.md) | Choose a grid, shape and level.<br>近傍、形、レベルを選びます。 |
+| [Visible hints / 見える情報からのヒント](docs/guides/visible-hints.md) | Find safe cells from visible clues.<br>見えている手がかりから安全なマスを見つけます。 |
+| [Bounded generation / 上限のある生成](docs/guides/bounded-generation.md) | Verify a no-guess deal and handle generation errors.<br>推測なしで解ける盤を確かめ、生成エラーを扱います。 |
+| [Daily fields / 日替わりの盤](docs/guides/daily-fields.md) | Share a field using a UTC date.<br>UTC の日付を使って盤を共有します。 |
+| [Save and variants / 保存と形式](docs/guides/save-and-variants.md) | Validate and replay moves across save formats.<br>保存形式に合わせて手順を検証し、再生します。 |
+| [Embed and mount / 埋め込みと表示](docs/guides/embed-and-mount.md) | Mount a player, handle events and remove it.<br>プレイヤーを表示し、イベントを扱い、取り除きます。 |
+| [Models and React / 表示モデルと React](docs/guides/models-and-react.md) | Read the drawing model or mount a React player.<br>描画モデルを読み取るか、React でプレイヤーを表示します。 |
+| [Architecture / 仕組み](docs/guides/architecture.md) | Trace generation, clues and browser play through the source.<br>盤の生成、手がかり、ブラウザーでの操作をソースでたどります。 |
+| [Accessibility / アクセシビリティ](docs/guides/accessibility.md) | Play with a keyboard, touch or a screen reader.<br>キーボード、タッチ、スクリーンリーダーで遊びます。 |
+| [Troubleshooting / 困ったとき](docs/guides/troubleshooting.md) | Check errors, invalid cells and missing hints.<br>エラー、無効なマス、ヒントがない場合を確認します。 |
+| [Upgrading / アップグレード](docs/guides/upgrading.md) | Keep existing integrations compatible when upgrading.<br>アップグレード時に既存の組み込みとの互換性を保ちます。 |
 
-### The calls to learn first
+### Entry points / エントリーポイント
 
-| Call | What it does |
+| Import / インポート | What it holds / 内容 |
 | --- | --- |
-| `newGame(settings)` and `play(game, move)` | A ready game, and the game after a move; a move that cannot be made returns the same game |
-| `visibleGame(game)` and `hintFor(visible)` | What a player can see, and the cells that are certain from it |
-| `makeBoard(settings, first, options)` and `isSolvable(board)` | A seeded field dealt at a first cell, and whether deduction can finish it |
-| `levelSettings(level, options)` and `hugeSettings(level, options)` | The size and mines of a level, on any rule and outline |
-| `gameProgress(game)` and `gameFromProgress(text)` | A game as text, and back; `null` for a record that is not a game |
-| `boardModel(game, options)` | The board as labelled cells, for a page that draws its own |
-| `mountJirai(element, options)` | The player |
+| `@johnmorrisdotca/jirai` | The rules engine, grid and shape utilities, levels, the dealer and solver, hints and saved progress<br>ルールエンジン、近傍と形の補助関数、レベル、盤の生成と推論、ヒント、進み具合の保存です。 |
+| `@johnmorrisdotca/jirai/orthogonal` | The explicit four-neighbour game, board, hint and version-2 save helpers<br>四近傍専用のゲーム、盤、ヒント、バージョン2で保存するための補助関数です。 |
+| `@johnmorrisdotca/jirai/draw` | `boardModel`, `JIRAI_STYLE` and the drawing model types<br>`boardModel`、`JIRAI_STYLE`、描画モデルの型です。 |
+| `@johnmorrisdotca/jirai/play` | `mountJirai` and the player's types and options<br>`mountJirai` とプレイヤーの型、オプションです。 |
+| `@johnmorrisdotca/jirai/element` | `JiraiElement` and `defineJirai`, which registers nothing until called<br>`JiraiElement` と、呼び出すまで要素を登録しない `defineJirai` です。 |
+| `@johnmorrisdotca/jirai/element/define` | Defines `<jirai-board>` by being imported<br>インポートすると `<jirai-board>` を定義します。 |
+| `@johnmorrisdotca/jirai/react` | The optional `JiraiBoard` component; React is an optional peer<br>任意で使える `JiraiBoard` コンポーネントです。React は任意のピア依存関係です。 |
 
-## Theming
+### The calls to learn first / 最初に覚える関数
+
+| Call / 呼び出し | What it does / 役割 |
+| --- | --- |
+| `newGame(settings)` and `play(game, move)` | A ready game, and the game after a move; a move that cannot be made returns the same game<br>開始前のゲームと、一手打ったあとのゲームを返します。打てない手なら元のゲームを返します。 |
+| `visibleGame(game)` and `hintFor(visible)` | What a player can see, and the cells that are certain from it<br>プレイヤーに見える情報と、そこから安全か地雷かを確定できるマスを返します。 |
+| `makeBoard(settings, first, options)` and `isSolvable(board)` | A seeded field dealt at a first cell, and whether deduction can finish it<br>シードと最初に開くマスから作った盤と、その盤を推論だけで解けるかどうかを返します。 |
+| `levelSettings(level, options)` and `hugeSettings(level, options)` | The size and mines of a level, on any rule and outline<br>どのルールと形でも、レベルに合った大きさと地雷の数を返します。 |
+| `gameProgress(game)` and `gameFromProgress(text)` | A game as text, and back; `null` for a record that is not a game<br>ゲームを文字列に変換し、文字列からゲームに戻します。ゲームとして読み込めない記録には `null` を返します。 |
+| `boardModel(game, options)` | The board as labelled cells, for a page that draws its own<br>独自に描画するページ向けに、ラベル付きのマスとして盤を返します。 |
+| `mountJirai(element, options)` | The player<br>プレイヤーです。 |
+
+## Theming / テーマ
 
 `boardModel(game, options)` returns row-major labelled cells without touching the DOM. The draw entry exports `JIRAI_STYLE` and the board model. The player uses the same theme variables as its SVG and HTML controls; set `material`, `pieces`, and `language` on mount or override the CSS custom properties in your host.
 
+`boardModel(game, options)` は DOM に触れず、ラベル付きのマスを行順に返します。描画用のエントリーポイントは `JIRAI_STYLE` と盤の表示モデルをエクスポートします。プレイヤーは SVG と HTML の操作部分で同じテーマ変数を使います。マウント時に `material`、`pieces`、`language` を指定するか、組み込み先の CSS でカスタムプロパティを上書きできます。
+
 Materials are `ivory`, `wood` and `slate`. Marker sets are `flags`, `stones` and `flowers`. They change appearance only; the engine still stores covered, flag, question or open states.
 
-| Property | What it colours | Ivory | Wood | Slate |
+素材は `ivory`、`wood`、`slate` です。印は `flags`、`stones`、`flowers` です。変わるのは見た目だけで、エンジンが保存するのは、どちらの場合も未開封、旗、疑問符、開いたマスという状態です。
+
+| Property / プロパティ | What it colours / 色が変わる部分 | Ivory / 象牙色 | Wood / 木 | Slate / 石板 |
 | --- | --- | --- | --- | --- |
-| `--jr-ground` | the tray round the board | `#a98954` | `#ae804a` | `#252e32` |
-| `--jr-cover` | a covered cell | `#fbf8f1` | `#e0bb7e` | `#455359` |
-| `--jr-open` | an opened cell | `#efe8d8` | `#c69d63` | `#303c41` |
-| `--jr-line` | the lines between cells | `#cfc6b2` | `#936e40` | `#62747a` |
-| `--jr-ink` | the digits and marks | `#1f2320` | `#352c20` | `#f3f0e5` |
-| `--jr-accent` | the cell a hint outlines | `#2f7a4f` | `#2f7a4f` | `#b7d298` |
+| `--jr-ground` | the tray round the board<br>盤を囲むトレー | `#a98954` | `#ae804a` | `#252e32` |
+| `--jr-cover` | a covered cell<br>未開封のマス | `#fbf8f1` | `#e0bb7e` | `#455359` |
+| `--jr-open` | an opened cell<br>開いたマス | `#efe8d8` | `#c69d63` | `#303c41` |
+| `--jr-line` | the lines between cells<br>マスの境界線 | `#cfc6b2` | `#936e40` | `#62747a` |
+| `--jr-ink` | the digits and marks<br>数字と印 | `#1f2320` | `#352c20` | `#f3f0e5` |
+| `--jr-accent` | the cell a hint outlines<br>ヒントで囲むマス | `#2f7a4f` | `#2f7a4f` | `#b7d298` |
 
 They are set on `.jr-root`, and the material sets them again with `.jr-root[data-material=…]`, so a host rule must be as specific (`.jr-root[data-material]`) to win. The buttons take `--jr-ui-ink`, `--jr-ui-line` and `--jr-ui-surface`, which follow the page's `--ink`, `--rule` and `--surface` when it has them, as the family's demos do.
 
-## Limits
+これらは `.jr-root` で設定され、素材ごとに `.jr-root[data-material=…]` で設定し直されます。組み込み先で上書きするには、同じ詳細度のセレクター（`.jr-root[data-material]`）が必要です。ボタンは `--jr-ui-ink`、`--jr-ui-line`、`--jr-ui-surface` を使います。関連パッケージのデモのように、ページに `--ink`、`--rule`、`--surface` があれば、その値に従います。
+
+## Limits / 制限
 
 The board is capped at 60 cells per side and 2,400 cells overall. Shapes need at least 9×9; wraparound is rectangular.
 
-**How a no-guess field is dealt.** First the generator draws up to 128 random layouts (`attempts`), exactly as 0.2 did, so every field those versions dealt is dealt again, unchanged, for the same seed. If none of them can be finished by deduction it takes the closest and repairs it: single mines are moved next to the place the solver stopped, a move is kept when it leaves the solver no worse off, and the search starts over from a new layout when it stalls. The work is counted in layouts tried (`repairs`, 12 per cell by default), never in time, so a seed always gives the same field. Every field returned is proved by the same deductions either way; `board.attempt` at or above `attempts` says the field was repaired. `makeBoard(settings, first, { attempts, repairs, repair, enumerate })` accepts 1–10,000 attempts, 0–1,000,000 repairs, `repair: false` for the 0.2 behaviour of giving up after the random layouts, and `enumerate` to switch the exact small-frontier check. Failure raises `GenerationError` rather than returning a guessing field.
+盤は1辺につき60マス、全体で2,400マスまでです。長方形以外は少なくとも9×9マスが必要で、端がつながる盤は長方形だけです。
 
-**Measured generation** (200 seeds for each rule, outline and level, with the opening on a random cell; Node 24 on one core of a shared laptop, so read the milliseconds as an order of magnitude). Every level on every combination dealt a verified field every time, except for the one case below. The slowest single deal in the whole run was 230 ms; the median at extra-hard, the largest and densest level, was 36 ms for a square rectangle (the slowest median), 25 ms orthogonal, 22 ms hexagonal and 3 ms wraparound; its 95th percentile was at most 55 ms. Before 0.3, orthogonal `expert` boards failed five times in six and square ones took over half a second.
+[Field reference](docs/guides/field-reference.md) covers generation, its work limits and measured performance.
 
-| Level | Median | 95th percentile | Slowest |
-| --- | --- | --- | --- |
-| easy | 0.1–0.5 ms | 0.3–1.1 ms | 3.3 ms |
-| medium | 0.2–1.7 ms | 0.4–3.1 ms | 3.6 ms |
-| hard | 0.6–7.7 ms | 1.2–11.8 ms | 16.7 ms |
-| extra-hard | 3–36 ms | 10–55 ms | 229 ms |
+盤の生成、処理の上限、測定した性能については、[盤のリファレンス](docs/guides/field-reference.md)をご覧ください。
 
-**What a field cannot do, and what is done about it.**
+## Accessibility / アクセシビリティ
 
-- A cell with no neighbours under the rules (a tip of an orthogonal or hexagonal star) can never be told by a clue. `makeBoard` refuses an opening on one with `GenerationError` code `"opening"` (open another cell), and a field whose opening can reach only part of the outline makes the cut-off cells mines, since nobody has to find a mine to win. This is the only case in which an extra-hard deal fails: 2 of 340 cells on an orthogonal star, 1 on a hexagonal star, 0 on any other outline.
-- Extra-hard is not narrowed for any rule or outline: all of them reach 25% reliably. A custom field much denser than that is still not promised; it raises `GenerationError` when the work budget runs out.
-- The widest fields (30 and 40 columns) scroll sideways inside the board on a narrow screen, as hard always has.
+The [accessibility guide](docs/guides/accessibility.md) covers keyboard, touch and screen-reader play, reduced motion, and current limits.
 
-For synchronous server use, consider running a deal in a worker; a browser deals extra-hard in the board's own worker without a pause.
+キーボード、タッチ、スクリーンリーダーでの遊び方や、動きを減らす設定、現在の制限については、[アクセシビリティのガイド](docs/guides/accessibility.md)をご覧ください。
 
-## Accessibility
-
-- **Every cell is a button with a name.** A screen reader hears the cell's place and state ("5, 5: empty", "3, 2: flag", the number a clue shows), and the board is a labelled group, with `aria-busy` while a field is being dealt. `boardModel` gives the same label for a board you draw yourself.
-- **The status line is spoken.** What to do next, what a hint proved and how the game ended is a `role="status"` line, so a change is announced without moving focus. A hint says which cell is certain and why, so it teaches the deduction as well as giving the answer.
-- **The keyboard plays the whole game.** The board has one tab stop and the arrow keys move between cells; Enter opens, F or Space marks, and an open number whose flags match clears its neighbours. The buttons (Start over, Open or Mark, Hint, Just the board) are native buttons.
-- **Touch and pointer.** Tap opens, a long press or right-click marks, and a Mark button switches a touch screen between opening and marking (`aria-pressed`), so nothing needs a long press. The buttons are at least 44 pixels high.
-- **A number is not told by colour alone.** The clue is a digit, in a colour per value for those who see it; flags, stones and flowers are different shapes, not different colours, and every cell state has its name in the label.
-- **Reduced motion.** The only transition, a cell's background, is on only for `prefers-reduced-motion: no-preference`.
-- **Not yet.** The colour pairs of the three materials have not been measured against WCAG contrast ratios. A very wide field (30 and 40 columns) scrolls sideways inside its box on a narrow screen. The Japanese has not been read by a native reader (see [Languages](#languages)).
-
-## Browser support
+## Browser support / ブラウザー対応
 
 The browser player uses ES modules, SVG, custom elements, dialogs and module workers. Serve built files over HTTP; `file:` pages cannot load its worker. The engine and drawing functions do not need DOM globals. Development and tests require Node 22 or later.
 
-## Languages
+ブラウザー用プレイヤーは ES モジュール、SVG、カスタム要素、ダイアログ、モジュールワーカーを使います。ビルドしたファイルは HTTP で配信してください。`file:` で開いたページはワーカーを読み込めません。エンジンと描画関数は DOM のグローバル変数に依存しません。開発とテストには Node 22 以降が必要です。
+
+## Languages / 言語
 
 The player's words are English, Japanese and French, chosen with the `language` option or the `lang` attribute (any `ja-*` or `fr-*` tag): the buttons, the status lines, the hints and the labels read by assistive technology. Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), made and held by a test. Corrections to the Japanese and French are welcome as issues. The demo page switches between English and Japanese; its builder and embed page also offer French.
 
-## Roadmap
+プレイヤーのボタン、状況を伝えるメッセージ、ヒント、支援技術が読み上げるラベルは、`language` オプションか `lang` 属性で英語、日本語、フランス語を選べます（どの `ja-*`、`fr-*` タグも使えます）。すべての文言は [docs/strings-ja.md](./docs/strings-ja.md) と [docs/strings-fr.md](./docs/strings-fr.md) に英語と並べて載せています。この一覧はテストで生成し、内容を確かめています。日本語やフランス語の修正は Issue でお知らせください。デモページは英語と日本語を切り替えられ、ビルダーと埋め込み用のページではフランス語も選べます。
+
+## Roadmap / 今後の予定
 
 The engine, the dealer, the hints and the player are in. Nothing else is promised for a date; ideas are welcome in the [issues](https://github.com/johnmorrisdotca/jirai/issues).
 
-## Architecture
+エンジン、盤の生成、ヒント、プレイヤーはそろっています。ほかの機能の公開時期は決まっていません。アイデアは [Issue](https://github.com/johnmorrisdotca/jirai/issues) でお聞かせください。
+
+## Architecture / 仕組み
 
 The rules, bounded generation, deductions and browser adapters are explained in the [architecture guide](docs/guides/architecture.md), with the complete original source tree preserved there.
 
-## The name
+ルール、上限のある生成、推論、ブラウザー用のアダプターは、[仕組みのガイド](docs/guides/architecture.md) で説明しています。ソースツリー全体もそのガイドに載せています。
+
+<a name="the-name"></a>
+
+## The name / 名前について
 
 *Jirai* (地雷) is Japanese for a land mine, read じらい, said in three beats, *ji-ra-i*. It is made of 地 (*ji*,
 ground) and 雷 (*rai*, thunder): a mine is thunder buried in the ground. Every number on the board is a clue to
 where it lies. ([Wiktionary: 地雷](https://en.wiktionary.org/wiki/地雷).)
 
-## Where it comes from, and where it is used
+*Jirai*（地雷）は英語の land mine に当たる日本語です。「じらい」と読み、「じ・ら・い」の3拍です。「地」は地面、「雷」はかみなりを表し、地雷は地面に埋まったかみなりです。盤の数字はどれも、地雷の場所を知る手がかりです。（[Wiktionary の「地雷」](https://en.wiktionary.org/wiki/地雷)）
+
+## Where it comes from, and where it is used / 由来と利用先
 
 Minesweeper's rules are common property. Everything here, the rules, the dealer, the solver, the hints, the pictures and the words, is written for the package, and no third-party puzzle boards or artwork are included.
 
-### Used by
+マインスイーパーのルールは誰でも使えます。ここで使っているルールの実装、盤の生成、推論、ヒント、画像、文言は、すべてこのパッケージのために作ったものです。第三者のパズル盤やイラストは含まれていません。
+
+### Used by / 利用しているプロジェクト
 
 Using Jirai in something? Open an *Add my project* issue and we will add you.
 
-### The family
+Jirai を使っているプロジェクトがあれば、*Add my project* の Issue を作ってください。ここに追加します。
+
+### The family / 関連パッケージ
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Jirai is one of thirty-two packages, each made for the same site, each at
@@ -757,7 +609,7 @@ Jirai is one of thirty-two packages, each made for the same site, each at
 **This package is Jirai.** The demos of all thirty-two share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install --frozen-lockfile
@@ -776,16 +628,22 @@ pnpm screenshots:readme  # take the README's pictures from the built demo, in li
 
 Check each port with `lsof -iTCP:<port> -sTCP:LISTEN` before using it. The standalone game is `site/index.html`. Playwright compares desktop and phone screenshots in the pinned Linux Chromium image used by CI. See [CONTRIBUTING.md](CONTRIBUTING.md) before changing the engine or player.
 
-`pnpm check` で Biome、ビルド、厳格な型チェック、Vitest のカバレッジ、配布用パッケージを確認します。`TEST_PORT=8626 pnpm test:demo` で Playwright の操作テストと axe の検査を実行し、CI の Linux 環境ではパソコンとスマートフォンのスクリーンショットも比較します。
+ポートを使う前に、`lsof -iTCP:<port> -sTCP:LISTEN` で使用中かどうかを確認してください。単体で動くゲームは `site/index.html` です。`pnpm test:demo` では、CI でバージョンを固定した Linux Chromium イメージを使い、パソコンとスマートフォンのスクリーンショットを比較します。エンジンやプレイヤーを変更する前に [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
-## Contributing
+## Contributing / 貢献
 
 Bug reports and pull requests are welcome in the [issues](https://github.com/johnmorrisdotca/jirai/issues). See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the [Security policy](SECURITY.md).
 
-## Changes
+[Issue](https://github.com/johnmorrisdotca/jirai/issues) での不具合報告や、プルリクエストを歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md)、[行動規範](CODE_OF_CONDUCT.md)、[セキュリティポリシー](SECURITY.md) をご覧ください。
+
+## Changes / 変更履歴
 
 Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.0, adds French to the player's words.
 
-## Licence
+各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.6.0 では、プレイヤーの表示にフランス語が加わりました。
+
+## Licence / ライセンス
 
 [MIT](LICENSE) © John Morris. No third-party puzzle boards or artwork are included.
+
+ライセンスは [MIT](LICENSE) です（© John Morris）。第三者のパズル盤やイラストは含まれていません。

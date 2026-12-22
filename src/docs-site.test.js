@@ -95,7 +95,7 @@ describe("the README's badges", () => {
   });
 
   it("say how to install the package under a plain English name", () => {
-    expect(readme).toMatch(/\n### Install under another name\n/);
+    expect(readme).toMatch(/\n### Install under another name(?: \/ 別の名前でインストールする)?\n/);
     expect(readme).toContain(`@npm:${pkg.name}`);
   });
 });
