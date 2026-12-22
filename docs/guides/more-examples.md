@@ -11,7 +11,7 @@ description: Recipes for generating, saving and displaying a field / 盤の生�
 
 Four levels step up in size and mine share, on every rule and outline; a shaped board keeps the level's share of mines over the cells it has left. `hugeSettings` is the same on a field of four times the area.
 
-どのルールと形でも、4つのレベルが上がるにつれて盤が大きくなり、地雷の割合も増えます。形に合わせてマスを取り除いた盤では、残ったマスに対してレベルごとの地雷の割合を保ちます。`hugeSettings` は、面積が4倍の盤でも同じように設定します。
+どのルールと形でも、4つのレベルが上がるにつれて盤が大きくなり、地雷の割合も増えます。形に合わせてマスを取り除いた盤では、残ったマスに対してレベルごとの地雷の割合を保ちます。`hugeSettings` は、面積が4倍の盤向けに、同じレベルの設定を返します。
 
 ```ts
 import { hugeSettings, levelSettings } from "@johnmorrisdotca/jirai";
@@ -212,4 +212,4 @@ The optional React entry exports `JiraiBoard` from `@johnmorrisdotca/jirai/react
 
 `<jirai-board cols="9" rows="9" daily="2026-10-09" size="medium" theme="auto">` uses a UTC daily seed. The same date, rules **and first opened cell** give the same field; the safe-opening rule still chooses the board after the first reveal. `size` is `small` (320px), `medium` (480px) or `large` (640px); `width` above 60 is a pixel width. Old `width="9" height="9"` cell dimensions remain supported. See [the embed guide](../embeds.md) for reflected properties, host options, events and validation.
 
-`<jirai-board cols="9" rows="9" daily="2026-10-09" size="medium" theme="auto">` は UTC の日付を使うシードで盤を作ります。日付、ルール、**最初に開くマス**が同じなら、同じ盤になります。最初のマスを開いたあと、安全な開始位置のルールに沿って盤が決まります。`size` は `small`（320px）、`medium`（480px）、`large`（640px）から選べます。`width` が60を超えると、ピクセル単位の幅になります。マス数を指定する以前の `width="9" height="9"` も使えます。属性と連動するプロパティ、設置先の設定、イベント、入力の検証は [埋め込みガイド](../embeds.md) をご覧ください。
+`<jirai-board cols="9" rows="9" daily="2026-10-09" size="medium" theme="auto">` は UTC の日付を使うシードで盤を作ります。日付、ルール、**最初に開くマス**が同じなら、同じ盤になります。最初のマスを開いたあと、安全な開始位置のルールに沿って盤が決まります。`size` は `small`（320px）、`medium`（480px）、`large`（640px）から選べます。`width` が60を超えると、ピクセル単位の幅になります。マス数を指定する以前の `width="9" height="9"` も使えます。属性と連動するプロパティ、組み込み先の設定、イベント、入力の検証は [埋め込みガイド](../embeds.md) をご覧ください。

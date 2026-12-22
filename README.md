@@ -78,18 +78,18 @@ const board = makeOrthogonalBoard(settings, 40); // counts only edge-sharing nei
 - **Puzzle and game sites** that want Minesweeper with boards a player can trust: seeded fields that deal the same everywhere, a safe opening, verified no-guess deals, and the words in English, Japanese and French.
   **パズルやゲームのサイト**で、安心して遊べるマインスイーパーを提供したい方に。同じシードからどこでも同じ盤を作れます。最初の一手は安全で、推測なしで解けることを確かめた盤も作れます。表示は英語、日本語、フランス語に対応しています。
 - **Developers of other front ends** who want the rules, the dealer and the deduction solver as plain functions, with no DOM, and their own drawing on top.
-  **独自の画面を作る開発者**で、DOM に依存しないふつうの関数でルール、盤の生成、推論による解答を扱い、描画は自分で行いたい方に向いています。
+  **独自の画面を作る開発者**に。ルール、盤の生成、推論で解く処理を、DOM を使わないふつうの関数として使えます。描画は自分で作れます。
 - **Players and teachers** who want to learn why a cell is safe: the hints explain the deduction that proves it, and a level steps up a measured difficulty.
-  **プレイヤーや教える方**で、なぜそのマスが安全かを知りたい方に向いています。ヒントは安全だとわかる理由を説明し、レベルが上がるごとに測定した難しさも上がります。
+  **プレイヤーや教える方**に。そのマスがなぜ安全なのかを学べます。ヒントが理由を説明し、レベルが上がるごとに、数値で測った難しさも上がります。
 
 ## Features / 機能
 
 - **Four rule sets:** square grids count eight neighbours, orthogonal grids count four, hex grids count six axial neighbours, and wraparound grids join opposite square edges.
-  **4種類のルール。** 正方形の盤では隣の8マス、四近傍では上下左右の4マス、六角形の盤では軸座標で隣り合う6マスを数えます。端がつながる盤では、正方形のマスでできた盤の向かい合う端がつながります。
+  **4種類のルール。** 正方形の盤では隣の8マス、四近傍では上下左右の4マス、六角形の盤では軸座標で隣り合う6マスを数えます。端がつながる盤は正方形のマスでできていて、向かい合う端がつながります。
 - **Board outlines:** rectangles, hearts, stars and hexagon outlines. Shaped boards have cut-outs; wraparound works with rectangles.
-  **盤の形。** 長方形、ハート、星、六角形の輪郭から選べます。長方形以外の形では一部のマスが取り除かれます。端がつながるのは長方形の盤です。
+  **盤の形。** 長方形、ハート、星、六角形の輪郭から選べます。長方形以外の形では一部のマスが取り除かれます。端がつながるのは長方形の盤だけです。
 - **A fair first move:** choose a safe first cell or a clear opening with all its neighbours safe.
-  **安全な最初の一手。** 最初の1マスだけを安全にするか、周りも安全な空き地から始めるかを選べます。
+  **安全な最初の一手。** 最初の1マスだけを安全にするか、周りのマスもすべて安全にするかを選べます。
 - **Four levels:** easy (9×9, 10 mines), medium (16×16, 40), hard (30×16, 99) and extra-hard (40×24, 240), on every rule and outline. The old names `beginner`, `intermediate` and `expert` still work and mean easy, medium and hard.
   **4つのレベル。** どのルールと形でも、初級（9×9、地雷10個）、中級（16×16、地雷40個）、上級（30×16、地雷99個）、超上級（40×24、地雷240個）を選べます。以前の名前も使えます。`beginner` は初級、`intermediate` は中級、`expert` は上級です。
 - **Verified no-guess deals:** optional deduction-only dealing accepts a board only when the solver proves every safe cell from the opening, even at extra-hard's 25% mines. It throws `GenerationError` when the bounded search cannot prove one.
@@ -101,7 +101,7 @@ const board = makeOrthogonalBoard(settings, 40); // counts only edge-sharing nei
 - **Accessible controls:** keyboard navigation, pointer and touch, long press to mark, English, Japanese and French strings, and board labels read by assistive technology.
   **使いやすい操作。** キーボードでの移動、ポインターとタッチでの操作、長押しで印を付ける操作に対応しています。表示は英語、日本語、フランス語から選べ、盤のラベルは支援技術で読み上げられます。
 - **Materials and markers:** ivory, wood or slate; flags, stones or flowers. Host CSS can replace the palette.
-  **盤の素材と印。** 素材は象牙色、木、石板から、印は旗、石、花から選べます。設置先の CSS で配色を変えられます。
+  **盤の素材と印。** 素材は象牙色、木、石板から、印は旗、石、花から選べます。組み込み先の CSS で配色を変えられます。
 
 ### What's in it / 画面で見る機能
 
@@ -299,7 +299,7 @@ export class GameComponent {}
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
 
-どの例も一通りそろっているので、コピーして使えます。TypeScript の例は CI でビルド済みのパッケージを使って実行し（`pnpm test:readme`）、動くことを確かめています。掲載した出力は実行時に表示されるものです。
+どの例もそれだけで完結しているので、コピーすればそのまま動きます。TypeScript の例は CI でビルド済みのパッケージを使って実行し（`pnpm test:readme`）、動くことを確かめています。掲載した出力は実行時に表示されるものです。
 
 ### A game on a page with no script of your own / 自分でスクリプトを書かずにページで遊ぶ
 
@@ -403,7 +403,7 @@ hex star won after 34 hints and 50 moves; saved in 1601 characters
 | `noGuess` | If true, reject any deal the bounded deduction solver cannot finish from the opening. This proves the deal under this solver’s deductions, not a unique solution to every custom board.<br>有効にすると、最初に開いた場所から、上限を設けた推論処理で解き切れる盤だけを採用します。確かめているのは、この処理の推論でその盤を解けることです。どんなカスタム盤にも答えが一つだけあると証明するわけではありません。 |
 | `opening` | `safe` protects the first cell; `clear` also protects its neighbours.<br>`safe` では最初のマスが、`clear` では周りのマスも安全です。 |
 | `seed` | Integer from 0 through 4,294,967,295. A seed is interpreted together with all other settings and the first cell.<br>0から4,294,967,295までの整数です。シードはほかのすべての設定と最初に開くマスと合わせて使います。 |
-| `material`, `pieces`, `language` | `ivory`, `wood`, `slate`; `flags`, `stones`, `flowers`; `en`, `ja`. |
+| `material`, `pieces`, `language` | `ivory`, `wood`, `slate`; `flags`, `stones`, `flowers`; `en`, `ja`, `fr`. |
 
 ## API / API リファレンス
 
@@ -462,11 +462,11 @@ Every export of every entry point is in the [API reference](https://johnmorrisdo
 
 `boardModel(game, options)` returns row-major labelled cells without touching the DOM. The draw entry exports `JIRAI_STYLE` and the board model. The player uses the same theme variables as its SVG and HTML controls; set `material`, `pieces`, and `language` on mount or override the CSS custom properties in your host.
 
-`boardModel(game, options)` は DOM に触れず、ラベル付きのマスを行順に返します。描画用のエントリーポイントは `JIRAI_STYLE` と盤の表示モデルをエクスポートします。プレイヤーは SVG と HTML の操作部分で同じテーマ変数を使います。マウント時に `material`、`pieces`、`language` を指定するか、設置先の CSS でカスタムプロパティを上書きできます。
+`boardModel(game, options)` は DOM に触れず、ラベル付きのマスを行順に返します。描画用のエントリーポイントは `JIRAI_STYLE` と盤の表示モデルをエクスポートします。プレイヤーは SVG と HTML の操作部分で同じテーマ変数を使います。マウント時に `material`、`pieces`、`language` を指定するか、組み込み先の CSS でカスタムプロパティを上書きできます。
 
 Materials are `ivory`, `wood` and `slate`. Marker sets are `flags`, `stones` and `flowers`. They change appearance only; the engine still stores covered, flag, question or open states.
 
-素材は `ivory`、`wood`、`slate` です。印は `flags`、`stones`、`flowers` です。変わるのは見た目だけで、エンジンはこれまでと同じく未開封、旗、疑問符、開いたマスの状態を保存します。
+素材は `ivory`、`wood`、`slate` です。印は `flags`、`stones`、`flowers` です。変わるのは見た目だけで、エンジンが保存するのは、どちらの場合も未開封、旗、疑問符、開いたマスという状態です。
 
 | Property / プロパティ | What it colours / 色が変わる部分 | Ivory / 象牙色 | Wood / 木 | Slate / 石板 |
 | --- | --- | --- | --- | --- |
@@ -479,13 +479,13 @@ Materials are `ivory`, `wood` and `slate`. Marker sets are `flags`, `stones` and
 
 They are set on `.jr-root`, and the material sets them again with `.jr-root[data-material=…]`, so a host rule must be as specific (`.jr-root[data-material]`) to win. The buttons take `--jr-ui-ink`, `--jr-ui-line` and `--jr-ui-surface`, which follow the page's `--ink`, `--rule` and `--surface` when it has them, as the family's demos do.
 
-これらは `.jr-root` で設定され、素材ごとに `.jr-root[data-material=…]` で設定し直されます。設置先で上書きするには、同じ詳細度のセレクター（`.jr-root[data-material]`）が必要です。ボタンは `--jr-ui-ink`、`--jr-ui-line`、`--jr-ui-surface` を使います。関連パッケージのデモのように、ページに `--ink`、`--rule`、`--surface` があれば、その値に従います。
+これらは `.jr-root` で設定され、素材ごとに `.jr-root[data-material=…]` で設定し直されます。組み込み先で上書きするには、同じ詳細度のセレクター（`.jr-root[data-material]`）が必要です。ボタンは `--jr-ui-ink`、`--jr-ui-line`、`--jr-ui-surface` を使います。関連パッケージのデモのように、ページに `--ink`、`--rule`、`--surface` があれば、その値に従います。
 
 ## Limits / 制限
 
 The board is capped at 60 cells per side and 2,400 cells overall. Shapes need at least 9×9; wraparound is rectangular.
 
-盤は1辺につき60マス、全体で2,400マスまでです。長方形以外は少なくとも9×9マスが必要で、端がつながる盤は長方形です。
+盤は1辺につき60マス、全体で2,400マスまでです。長方形以外は少なくとも9×9マスが必要で、端がつながる盤は長方形だけです。
 
 [Field reference](docs/guides/field-reference.md) covers generation, its work limits and measured performance.
 
@@ -519,7 +519,7 @@ The engine, the dealer, the hints and the player are in. Nothing else is promise
 
 The rules, bounded generation, deductions and browser adapters are explained in the [architecture guide](docs/guides/architecture.md), with the complete original source tree preserved there.
 
-ルール、上限のある生成、推論、ブラウザー用のアダプターは、[仕組みのガイド](docs/guides/architecture.md) で説明しています。もとのソースツリーもすべてそのガイドに残しています。
+ルール、上限のある生成、推論、ブラウザー用のアダプターは、[仕組みのガイド](docs/guides/architecture.md) で説明しています。ソースツリー全体もそのガイドに載せています。
 
 <a name="the-name"></a>
 
@@ -630,8 +630,6 @@ Check each port with `lsof -iTCP:<port> -sTCP:LISTEN` before using it. The stand
 
 ポートを使う前に、`lsof -iTCP:<port> -sTCP:LISTEN` で使用中かどうかを確認してください。単体で動くゲームは `site/index.html` です。`pnpm test:demo` では、CI でバージョンを固定した Linux Chromium イメージを使い、パソコンとスマートフォンのスクリーンショットを比較します。エンジンやプレイヤーを変更する前に [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
-`pnpm check` で Biome、ビルド、厳格な型チェック、Vitest のカバレッジ、配布用パッケージを確認します。`TEST_PORT=8626 pnpm test:demo` で Playwright の操作テストと axe の検査を実行し、CI の Linux 環境ではパソコンとスマートフォンのスクリーンショットも比較します。
-
 ## Contributing / 貢献
 
 Bug reports and pull requests are welcome in the [issues](https://github.com/johnmorrisdotca/jirai/issues). See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the [Security policy](SECURITY.md).
@@ -648,4 +646,4 @@ Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest releas
 
 [MIT](LICENSE) © John Morris. No third-party puzzle boards or artwork are included.
 
-ライセンスは [MIT](LICENSE) です。著作権者は上記のとおりです。第三者のパズル盤やイラストは含まれていません。
+ライセンスは [MIT](LICENSE) です（© John Morris）。第三者のパズル盤やイラストは含まれていません。
