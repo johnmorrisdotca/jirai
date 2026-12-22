@@ -38,7 +38,7 @@ Minesweeper across four-neighbour, eight-neighbour, hexagonal and wraparound gri
 
 Jirai is a Minesweeper rules engine and player for TypeScript and JavaScript. The core is plain functions; drawing, browser controls, a custom element and an optional React wrapper are separate imports. The package has no runtime dependencies and needs Node 22 or a modern browser.
 
-## In 30 seconds
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/jirai
@@ -62,13 +62,13 @@ const game = newOrthogonalGame(settings);
 const board = makeOrthogonalBoard(settings, 40); // counts only edge-sharing neighbours
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Puzzle and game sites** that want Minesweeper with boards a player can trust: seeded fields that deal the same everywhere, a safe opening, verified no-guess deals, and the words in English, Japanese and French.
 - **Developers of other front ends** who want the rules, the dealer and the deduction solver as plain functions, with no DOM, and their own drawing on top.
 - **Players and teachers** who want to learn why a cell is safe: the hints explain the deduction that proves it, and a level steps up a measured difficulty.
 
-## Features
+## Features / 機能
 
 - **Four rule sets:** square grids count eight neighbours, orthogonal grids count four, hex grids count six axial neighbours, and wraparound grids join opposite square edges.
 - **Board outlines:** rectangles, hearts, stars and hexagon outlines. Shaped boards have cut-outs; wraparound works with rectangles.
@@ -80,7 +80,7 @@ const board = makeOrthogonalBoard(settings, 40); // counts only edge-sharing nei
 - **Accessible controls:** keyboard navigation, pointer and touch, long press to mark, English, Japanese and French strings, and board labels read by assistive technology.
 - **Materials and markers:** ivory, wood or slate; flags, stones or flowers. Host CSS can replace the palette.
 
-### What's in it
+### What's in it / 画面で見る機能
 
 Each picture is the real player, drawn by the package and taken from [the demo](https://johnmorrisdotca.github.io/jirai/) with `pnpm screenshots:readme`, in light and dark. Every field is the same seed, opened at the same cell, so the pictures are the same each run.
 
@@ -151,9 +151,9 @@ Each picture is the real player, drawn by the package and taken from [the demo](
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install minesweeper@npm:@johnmorrisdotca/jirai
@@ -164,7 +164,7 @@ import { newGame } from "minesweeper";
 console.log(newGame({width:3,height:3,mines:1,grid:"square",noGuess:false,opening:"safe",seed:42}).status);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/jirai
@@ -174,7 +174,7 @@ yarn add @johnmorrisdotca/jirai
 
 It is ES modules only, with its types included, and needs Node 22 or later outside a browser. A page with no bundler loads the tag from a CDN (`@0` is the major version).
 
-### A player from a script
+### A player from a script / スクリプトからプレイヤーを表示する
 
 Mount a player into any element. The first reveal asks the module worker to deal the board, so serve the package over HTTP and allow same-origin module workers in your content security policy.
 
@@ -198,7 +198,7 @@ board.destroy();
 
 The handle also provides `game()`, `progress()`, `play(cell, mark?)`, `hint()`, and `load(settings, progress?)`. Set `controls: false` when your page supplies its own controls and status. Change options with `set`; call `destroy` when the host is removed.
 
-### The tag
+### The tag / カスタム要素
 
 Use the custom element without a mount call:
 
@@ -213,11 +213,11 @@ Use the custom element without a mount call:
 
 The tag reads `width`, `height`, `mines`, `seed`, `grid`, `shape`, `no-guess`, `material`, `pieces` and `lang`, and mounts again when one changes; the first opening is the default (`clear`), and `jirai-error` is the event it fires when a field cannot be dealt.
 
-### The React component
+### The React component / React コンポーネント
 
 The optional React entry exports `JiraiBoard` from `@johnmorrisdotca/jirai/react`; React is an optional peer dependency. Its options are read when mounted. Use a new React `key` to start with a different settings object.
 
-### In a framework
+### In a framework / フレームワークで使う
 
 Two ways: the `<jirai-board>` tag, which every framework can carry, and `JiraiBoard`, the React component. The player deals a board in a module worker, so the page must be served over HTTP.
 
@@ -280,17 +280,17 @@ import "@johnmorrisdotca/jirai/element/define";
 export class GameComponent {}
 ```
 
-### Embed builder
+### Embed builder / 埋め込みビルダー
 
 [Build a minefield](https://johnmorrisdotca.github.io/jirai/builder.html), preview it and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. The setup is kept in the URL; the embed reads no browser storage.
 
 `<jirai-board cols="9" rows="9" daily="2026-10-09" size="medium" theme="auto">` uses a UTC daily seed. The same date, rules **and first opened cell** give the same field; the safe-opening rule still chooses the board after the first reveal. `size` is `small` (320px), `medium` (480px) or `large` (640px); `width` above 60 is a pixel width. Old `width="9" height="9"` cell dimensions remain supported. See [the embed guide](docs/embeds.md) for reflected properties, host options, events and validation.
 
-## Examples
+## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
 
-### A game on a page with no script of your own
+### A game on a page with no script of your own / 自分でスクリプトを書かずにページで遊ぶ
 
 Save this as a file, serve it over HTTP (the player deals in a module worker, which a `file:` page cannot load) and open it: a hexagonal field, dealt from a seed that is proved to need no guess.
 
@@ -302,7 +302,7 @@ Save this as a file, serve it over HTTP (the player deals in a module worker, wh
 <jirai-board width="12" height="12" mines="22" seed="2026" grid="hex" material="wood" pieces="flowers"></jirai-board>
 ```
 
-### The first move deals the board
+### The first move deals the board / 最初の一手で盤が決まる
 
 `newGame` makes a ready game with no mines in it. The first reveal deals the seeded field, with that cell and, by default, its neighbours safe, so nobody loses on the first move.
 
@@ -322,7 +322,7 @@ playing dealt around cell 40 with 10 mines
 true
 ```
 
-### A hint that proves its answer
+### A hint that proves its answer / 理由がわかるヒント
 
 `hintFor` reads only what is opened, never the hidden mines, and says which cells are certain, and from which clue. Flags are marks and never evidence.
 
@@ -345,7 +345,7 @@ console.log(hint);
 }
 ```
 
-### Solve a field with nothing but hints
+### Solve a field with nothing but hints / ヒントだけで盤を解く
 
 A no-guess field can be finished by deduction alone, so a bot needs no luck: ask for a hint, open what is safe, flag what is a mine, and repeat. A medium field and a hex star at the hard level are both cleared.
 
@@ -373,7 +373,7 @@ square won after 51 hints and 77 moves; saved in 2334 characters
 hex star won after 34 hints and 50 moves; saved in 1601 characters
 ```
 
-### Levels, outlines and huge fields
+### Levels, outlines and huge fields / レベル・形・巨大な盤
 
 Four levels step up in size and mine share, on every rule and outline; a shaped board keeps the level's share of mines over the cells it has left. `hugeSettings` is the same on a field of four times the area.
 
@@ -391,7 +391,7 @@ console.log(hugeSettings("hard"));
 { width: 32, height: 32, mines: 211 }
 ```
 
-### Deal a field and check it
+### Deal a field and check it / 盤を作って確かめる
 
 `makeBoard` deals at a first cell; with `noGuess` it returns only a board its solver can finish. `measureBoard` grades it with the same deductions the hints use, so levels can be put in order.
 
@@ -409,7 +409,7 @@ true 10 mines; dealt on attempt 0
 score 27.2, depth 10, solvable true
 ```
 
-### Who touches whom
+### Who touches whom / どのマスが隣り合うか
 
 The rule sets differ only in which cells a number counts. `neighbours` says, for any cell, which cells those are.
 
@@ -428,7 +428,7 @@ hex        cell 40: 6 neighbours; cell 0: 2 neighbours
 wrap       cell 40: 8 neighbours; cell 0: 8 neighbours
 ```
 
-### Keep a game and read it back
+### Keep a game and read it back / ゲームを保存して読み込む
 
 A saved game is the settings and the moves, not an answer anybody could edit. Reading it replays every move under the rules, so a record that is not a game is `null`.
 
@@ -447,7 +447,7 @@ console.log(gameFromProgress(saved)?.status, gameFromProgress("not a game"), gam
 playing null null
 ```
 
-### Today's field
+### Today's field / 今日の盤
 
 `dailySeed` is the same seed for everyone on a date (UTC), per rule set, so a site can offer a daily field with nothing stored.
 
@@ -461,7 +461,7 @@ console.log(dailySeed("2026-10-01"), dailySeed("2026-10-01", "hex"), dailySeed("
 1293497838 968579362 true
 ```
 
-### Draw it yourself
+### Draw it yourself / 自分で描画する
 
 `boardModel` is the board as row-major labelled cells with no DOM, for a page that draws its own. Each cell says where it is, what it reads aloud and what state it is in.
 
@@ -490,7 +490,7 @@ console.log(model.cells[40]);
 }
 ```
 
-### A player you steer from code
+### A player you steer from code / コードからプレイヤーを操作する
 
 ```ts no-run
 import { DEFAULT_SETTINGS } from "@johnmorrisdotca/jirai";
@@ -508,7 +508,7 @@ const kept = localStorage.getItem("jirai");
 if (kept) board.load({ ...DEFAULT_SETTINGS, grid: "wrap", seed: 7 }, kept);   // play a kept game back
 ```
 
-### A look of your own
+### A look of your own / 見た目を変える
 
 The player is themed by custom properties, and `material` and `pieces` change how the cells and markers look, never the rules.
 
@@ -520,7 +520,7 @@ jirai-board .jr-root[data-material] {   /* as specific as the material's own rul
 }
 ```
 
-## Rules and settings
+## Rules and settings / ルールと設定
 
 | Setting | Values and limits |
 | --- | --- |
@@ -533,7 +533,7 @@ jirai-board .jr-root[data-material] {   /* as specific as the material's own rul
 | `seed` | Integer from 0 through 4,294,967,295. A seed is interpreted together with all other settings and the first cell. |
 | `material`, `pieces`, `language` | `ivory`, `wood`, `slate`; `flags`, `stones`, `flowers`; `en`, `ja`. |
 
-## Levels
+## Levels / レベル
 
 | Level | Size | Mines | Mines per cell | Old name |
 | --- | --- | --- | --- | --- |
@@ -544,7 +544,7 @@ jirai-board .jr-root[data-material] {   /* as specific as the material's own rul
 
 `levelNamed(name)` returns the level a name means (`extra-hard` may also be written `extra hard`, `extra_hard` or `extraHard`) or `null`. `levelSettings(level, { grid, shape })` returns `{ width, height, mines }`: a rectangle gets the numbers above, and a heart, star or hexagon outline keeps the level's width and height and its share of mines over the cells that are left. `PRESETS` holds the four levels, the three old names, and `wide` (21×9, 24) and `tall` (9×21, 24).
 
-### Huge fields
+### Huge fields / 巨大な盤
 
 `hugeSettings(level, { grid, shape, size })` is the same four levels on a field of four times the area of the medium one: 32×32 (1,024 squares), or 48×24 or 24×48 (1,152; `HUGE_SIZES` lists them) with the level's own share of the mines, so a 32×32 has 126 mines at `easy`, 160 at `medium`, 211 at `hard` and 256 at `extra-hard`, and a heart, star or hexagon outline keeps the share over the squares it has left. They are the same fields as any other: seeded, a safe opening, and every one proved to need no guess, on all four rule sets and all four outlines (`src/huge.test.ts`, and the winning of 32×32 fields at easy and extra-hard by the explained hints alone).
 
@@ -573,7 +573,7 @@ The levels step up a measured difficulty. `measureBoard(board)` solves a dealt b
 
 Orthogonal clues carry less information, so its numbers are smaller at every level; each level is still at least a quarter harder than the one before it on every rule.
 
-## Engine and saved games
+## Engine and saved games / エンジンとゲームの保存
 
 `newGame(settings)` returns an immutable ready game with no dealt mines. `play(game, move)` returns a new state; a move that cannot be made returns the original state. `visibleGame(game)` strips hidden mine locations. `hintFor(visibleGame)` reads only opened clues: flags are marks, never evidence. `makeBoard(settings, first, options?)` deals directly, and `isSolvable(board)` independently checks whether its deduction solver can finish. The solver runs the hint engine's deductions to a fixed point in one pass, and is tested to agree with `deduce` on every board.
 
@@ -581,13 +581,13 @@ Orthogonal clues carry less information, so its numbers are smaller at every lev
 
 The full engine entry is `@johnmorrisdotca/jirai`; four-neighbour helpers are in `@johnmorrisdotca/jirai/orthogonal`. Drawing is `@johnmorrisdotca/jirai/draw`, browser play is `/play`, and the custom element is `/element` or `/element/define`. The [API guide](docs/API.md) lists the entries and public calls.
 
-## API
+## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/jirai/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/jirai/api.html) retains export anchors.
 
 Every export of every entry point is in the [API reference](https://johnmorrisdotca.github.io/jirai/api.html), made from the source when the demo is built, and the [API guide](docs/API.md) lists the entries and public calls in prose.
 
-### Entry points
+### Entry points / エントリーポイント
 
 | Import | What it holds |
 | --- | --- |
@@ -599,7 +599,7 @@ Every export of every entry point is in the [API reference](https://johnmorrisdo
 | `@johnmorrisdotca/jirai/element/define` | Defines `<jirai-board>` by being imported |
 | `@johnmorrisdotca/jirai/react` | The optional `JiraiBoard` component; React is an optional peer |
 
-### The calls to learn first
+### The calls to learn first / 最初に覚える関数
 
 | Call | What it does |
 | --- | --- |
@@ -611,7 +611,7 @@ Every export of every entry point is in the [API reference](https://johnmorrisdo
 | `boardModel(game, options)` | The board as labelled cells, for a page that draws its own |
 | `mountJirai(element, options)` | The player |
 
-## Theming
+## Theming / テーマ
 
 `boardModel(game, options)` returns row-major labelled cells without touching the DOM. The draw entry exports `JIRAI_STYLE` and the board model. The player uses the same theme variables as its SVG and HTML controls; set `material`, `pieces`, and `language` on mount or override the CSS custom properties in your host.
 
@@ -628,7 +628,7 @@ Materials are `ivory`, `wood` and `slate`. Marker sets are `flags`, `stones` and
 
 They are set on `.jr-root`, and the material sets them again with `.jr-root[data-material=…]`, so a host rule must be as specific (`.jr-root[data-material]`) to win. The buttons take `--jr-ui-ink`, `--jr-ui-line` and `--jr-ui-surface`, which follow the page's `--ink`, `--rule` and `--surface` when it has them, as the family's demos do.
 
-## Limits
+## Limits / 制限
 
 The board is capped at 60 cells per side and 2,400 cells overall. Shapes need at least 9×9; wraparound is rectangular.
 
@@ -651,7 +651,7 @@ The board is capped at 60 cells per side and 2,400 cells overall. Shapes need at
 
 For synchronous server use, consider running a deal in a worker; a browser deals extra-hard in the board's own worker without a pause.
 
-## Accessibility
+## Accessibility / アクセシビリティ
 
 - **Every cell is a button with a name.** A screen reader hears the cell's place and state ("5, 5: empty", "3, 2: flag", the number a clue shows), and the board is a labelled group, with `aria-busy` while a field is being dealt. `boardModel` gives the same label for a board you draw yourself.
 - **The status line is spoken.** What to do next, what a hint proved and how the game ended is a `role="status"` line, so a change is announced without moving focus. A hint says which cell is certain and why, so it teaches the deduction as well as giving the answer.
@@ -661,37 +661,37 @@ For synchronous server use, consider running a deal in a worker; a browser deals
 - **Reduced motion.** The only transition, a cell's background, is on only for `prefers-reduced-motion: no-preference`.
 - **Not yet.** The colour pairs of the three materials have not been measured against WCAG contrast ratios. A very wide field (30 and 40 columns) scrolls sideways inside its box on a narrow screen. The Japanese has not been read by a native reader (see [Languages](#languages)).
 
-## Browser support
+## Browser support / ブラウザー対応
 
 The browser player uses ES modules, SVG, custom elements, dialogs and module workers. Serve built files over HTTP; `file:` pages cannot load its worker. The engine and drawing functions do not need DOM globals. Development and tests require Node 22 or later.
 
-## Languages
+## Languages / 言語
 
 The player's words are English, Japanese and French, chosen with the `language` option or the `lang` attribute (any `ja-*` or `fr-*` tag): the buttons, the status lines, the hints and the labels read by assistive technology. Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), made and held by a test. Corrections to the Japanese and French are welcome as issues. The demo page switches between English and Japanese; its builder and embed page also offer French.
 
-## Roadmap
+## Roadmap / 今後の予定
 
 The engine, the dealer, the hints and the player are in. Nothing else is promised for a date; ideas are welcome in the [issues](https://github.com/johnmorrisdotca/jirai/issues).
 
-## Architecture
+## Architecture / 仕組み
 
 The rules, bounded generation, deductions and browser adapters are explained in the [architecture guide](docs/guides/architecture.md), with the complete original source tree preserved there.
 
-## The name
+## The name / 名前について
 
 *Jirai* (地雷) is Japanese for a land mine, read じらい, said in three beats, *ji-ra-i*. It is made of 地 (*ji*,
 ground) and 雷 (*rai*, thunder): a mine is thunder buried in the ground. Every number on the board is a clue to
 where it lies. ([Wiktionary: 地雷](https://en.wiktionary.org/wiki/地雷).)
 
-## Where it comes from, and where it is used
+## Where it comes from, and where it is used / 由来と利用先
 
 Minesweeper's rules are common property. Everything here, the rules, the dealer, the solver, the hints, the pictures and the words, is written for the package, and no third-party puzzle boards or artwork are included.
 
-### Used by
+### Used by / 利用しているプロジェクト
 
 Using Jirai in something? Open an *Add my project* issue and we will add you.
 
-### The family
+### The family / 関連パッケージ
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Jirai is one of thirty-two packages, each made for the same site, each at
@@ -757,7 +757,7 @@ Jirai is one of thirty-two packages, each made for the same site, each at
 **This package is Jirai.** The demos of all thirty-two share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install --frozen-lockfile
@@ -778,14 +778,14 @@ Check each port with `lsof -iTCP:<port> -sTCP:LISTEN` before using it. The stand
 
 `pnpm check` で Biome、ビルド、厳格な型チェック、Vitest のカバレッジ、配布用パッケージを確認します。`TEST_PORT=8626 pnpm test:demo` で Playwright の操作テストと axe の検査を実行し、CI の Linux 環境ではパソコンとスマートフォンのスクリーンショットも比較します。
 
-## Contributing
+## Contributing / 貢献
 
 Bug reports and pull requests are welcome in the [issues](https://github.com/johnmorrisdotca/jirai/issues). See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the [Security policy](SECURITY.md).
 
-## Changes
+## Changes / 変更履歴
 
 Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.0, adds French to the player's words.
 
-## Licence
+## Licence / ライセンス
 
 [MIT](LICENSE) © John Morris. No third-party puzzle boards or artwork are included.
