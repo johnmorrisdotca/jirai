@@ -10,24 +10,24 @@
       "gzip": 6551
     },
     "./play": {
-      "minified": 34189,
-      "gzip": 12889
+      "minified": 34485,
+      "gzip": 12974
     },
     "./draw": {
-      "minified": 10889,
-      "gzip": 4540
+      "minified": 11185,
+      "gzip": 4629
     },
     "./element": {
-      "minified": 42302,
-      "gzip": 15250
+      "minified": 42598,
+      "gzip": 15332
     },
     "./element/define": {
-      "minified": 42307,
-      "gzip": 15257
+      "minified": 42603,
+      "gzip": 15339
     },
     "./react": {
-      "minified": 71816,
-      "gzip": 24160
+      "minified": 72112,
+      "gzip": 24244
     }
   }
 }
