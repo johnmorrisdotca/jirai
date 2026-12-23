@@ -638,9 +638,9 @@ Bug reports and pull requests are welcome in the [issues](https://github.com/joh
 
 ## Changes / 変更履歴
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.0, adds French to the player's words.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged.
 
-各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.6.0 では、プレイヤーの表示にフランス語が加わりました。
+各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.6.1 では、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
 
 ## Licence / ライセンス
 

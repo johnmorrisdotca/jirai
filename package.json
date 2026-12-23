@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/jirai",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Jirai 地雷 — Minesweeper with no-guess boards: square, orthogonal, hexagonal and wraparound fields, seeded safe openings, bounded generation, explained hints and accessible English/Japanese play. Zero runtime dependencies.",
   "type": "module",
   "license": "MIT",
@@ -140,7 +140,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "1.10.1",
+    "@johnmorrisdotca/kazoku-ui": "1.10.2",
     "@playwright/test": "1.63.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
