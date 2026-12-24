@@ -53,6 +53,19 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: The package as npm packs it installs and imports, by ESM and by require
         run: pnpm test:package
+  usage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Every way of using the package (a script tag, an iframe, Vite, webpack, React, Vue, Svelte, Angular, TypeScript, Node), built and opened as npm packs it
+        run: pnpm test:usage
   readme:
     runs-on: ubuntu-latest
     steps:
