@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 import ts from "typescript";
 
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -35,7 +35,7 @@ export function apiOf() {
       const declaration = target.declarations?.[0];
       const doc = ts.displayPartsToString(target.getDocumentationComment(checker)).trim();
       let kind = "const";
-      let signature;
+      let signature = "";
       if (target.flags & ts.SymbolFlags.Function) {
         kind = "function";
         const type = checker.getTypeOfSymbolAtLocation(target, declaration);
@@ -104,7 +104,7 @@ export const API_WORDS = {
 };
 
 /** The words the demo's own header link to this page needs, for the page that links to it: `pageApi`. */
-export const API_LINK_WORDS = { en: { pageApi: "API" }, ja: { pageApi: "API（英語）" } };
+export const API_LINK_WORDS = { en: { pageApi: "API" }, ja: { pageApi: "API" } };
 
 /** The stylesheet of the reference, written beside the family's own as api.css. It uses the family's variables. */
 export const API_CSS = `/* The API reference page: made by scripts/api.mjs. */
@@ -125,7 +125,7 @@ export const API_CSS = `/* The API reference page: made by scripts/api.mjs. */
 `;
 
 /** The whole page, api.html: the family's header and footer around the reference. `name` is the package's name as written, `icon` its data: URI. */
-export function apiPage({ id, name, icon, api = apiBody() }) {
+export function apiPage({ id, name, icon, header = "", credits = "", api = apiBody() }) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -137,11 +137,14 @@ export function apiPage({ id, name, icon, api = apiBody() }) {
   <body>
     <main>
       ${familyHeader({ id, links: [{ href: "./", say: "pageBack" }] })}
+      ${header}
       ${api.html}
       ${familyUnreviewed({ id })}
+      ${credits}
       ${familyFooter({ id })}
     </main>
-    <script>${FAMILY_SCRIPT}</script>
+    <script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>
     <script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(API_WORDS)} });</script>
   </body>
 </html>
