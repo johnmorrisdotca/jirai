@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The demo names the board you chose under its title, has a credit line, and "Put it in your page" writes the code for each kind of board. デモでは、題名の下に選んだ盤を表示し、クレジットを載せ、「自分のページに入れる」でどの種類の盤のコードもコピーできるようにしました。
+- Guides for a plain page, Vite and webpack, iframes, frameworks, and TypeScript and Node, each tested against the packed package. 素の HTML、Vite と webpack、iframe、各フレームワーク、TypeScript と Node のガイドを加え、npm で配布する形のパッケージで動作を確認しています。
+
 ## [0.6.1] - 2026-12-23
 
 ### Changed

@@ -90,6 +90,22 @@ function heading() {
       ? { square: "正方形の盤", orthogonal: "直交の盤", hex: "六角形の盤", wrap: "つながる盤" }
       : { square: "Square field", orthogonal: "Orthogonal field", hex: "Hexagonal field", wrap: "Wraparound field" }
   )[table.game().settings.grid];
+  name();
+}
+/** The header line and the embed panel follow the field on the page. */
+function name() {
+  const { grid, shape } = table.game().settings;
+  const header = document.querySelector("kazoku-page-header");
+  const titles = {
+    en: { square: "Square field", orthogonal: "Orthogonal field", hex: "Hexagonal field", wrap: "Wraparound field" },
+    ja: { square: "正方形の盤", orthogonal: "直交の盤", hex: "六角形の盤", wrap: "つながる盤" },
+  };
+  if (header)
+    header.texts = {
+      en: { name: "Jirai 地雷", what: titles.en[grid], description: header.getAttribute("description") },
+      ja: { name: "地雷 Jirai", what: titles.ja[grid], description: header.getAttribute("description-ja") },
+    };
+  document.documentElement.dataset.chosen = JSON.stringify({ grid, shape, material: form.elements.material.value });
 }
 heading();
 function begin() {
@@ -120,8 +136,11 @@ form.elements.preset.addEventListener("change", () => {
   }
 });
 for (const name of ["width", "height", "mines"]) form.elements[name].addEventListener("input", syncPreset);
-for (const name of ["material", "pieces"])
-  form.elements[name].addEventListener("change", () => table.set(appearance()));
+for (const key of ["material", "pieces"])
+  form.elements[key].addEventListener("change", () => {
+    table.set(appearance());
+    name();
+  });
 document.querySelector("#random").addEventListener("click", () => {
   form.elements.seed.value = crypto.getRandomValues(new Uint32Array(1))[0];
   begin();
@@ -179,12 +198,12 @@ const pageWords = Object.fromEntries(
     {
       ...Object.fromEntries(Object.entries(PAGE_WORDS).map(([key, value]) => [key, value[lang]])),
       pageDocs: lang === "ja" ? "ドキュメント" : "Docs",
-      pageApi: lang === "ja" ? "APIリファレンス" : "API reference",
+      pageApi: "API",
       nameLink: lang === "ja" ? "名前について" : "About the name",
       pitch:
         lang === "ja"
-          ? "四近傍の直交盤、正方形、六角形、端がつながる盤の地雷パズル。盤の大きさ、地雷の数、素材と印を選び、数字を手がかりに安全なマスを開けましょう。"
-          : "Minesweeper on orthogonal four-neighbour grids, squares, hexagons and a board whose edges join. Choose the size, mine count, material and markers; read the numbers and open every safe cell.",
+          ? "正方形や六角形の盤、端がつながる盤で遊ぶ、推測のいらないマインスイーパー。"
+          : "Minesweeper on square, hexagonal and joined boards, with no need to guess.",
       name:
         lang === "ja" ? "Jirai（地雷）は、地面に埋められた爆弾のこと。" : "Jirai (地雷) is Japanese for a land mine.",
       foot: lang === "ja" ? "数字を手がかりに、地雷を避けます。" : "Read the clues and leave the mines alone.",

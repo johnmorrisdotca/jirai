@@ -11,3 +11,4 @@ coverage/
 .DS_Store
 .readme-examples/
 .docs-examples/
+.usage/
