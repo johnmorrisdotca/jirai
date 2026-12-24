@@ -90,6 +90,22 @@ function heading() {
       ? { square: "正方形の盤", orthogonal: "直交の盤", hex: "六角形の盤", wrap: "つながる盤" }
       : { square: "Square field", orthogonal: "Orthogonal field", hex: "Hexagonal field", wrap: "Wraparound field" }
   )[table.game().settings.grid];
+  name();
+}
+/** The header line and the embed panel follow the field on the page. */
+function name() {
+  const { grid, shape } = table.game().settings;
+  const header = document.querySelector("kazoku-page-header");
+  const titles = {
+    en: { square: "Square field", orthogonal: "Orthogonal field", hex: "Hexagonal field", wrap: "Wraparound field" },
+    ja: { square: "正方形の盤", orthogonal: "直交の盤", hex: "六角形の盤", wrap: "つながる盤" },
+  };
+  if (header)
+    header.texts = {
+      en: { name: "Jirai 地雷", what: titles.en[grid], description: header.getAttribute("description") },
+      ja: { name: "地雷 Jirai", what: titles.ja[grid], description: header.getAttribute("description-ja") },
+    };
+  document.documentElement.dataset.chosen = JSON.stringify({ grid, shape, material: form.elements.material.value });
 }
 heading();
 function begin() {
@@ -120,8 +136,11 @@ form.elements.preset.addEventListener("change", () => {
   }
 });
 for (const name of ["width", "height", "mines"]) form.elements[name].addEventListener("input", syncPreset);
-for (const name of ["material", "pieces"])
-  form.elements[name].addEventListener("change", () => table.set(appearance()));
+for (const key of ["material", "pieces"])
+  form.elements[key].addEventListener("change", () => {
+    table.set(appearance());
+    name();
+  });
 document.querySelector("#random").addEventListener("click", () => {
   form.elements.seed.value = crypto.getRandomValues(new Uint32Array(1))[0];
   begin();
@@ -179,7 +198,7 @@ const pageWords = Object.fromEntries(
     {
       ...Object.fromEntries(Object.entries(PAGE_WORDS).map(([key, value]) => [key, value[lang]])),
       pageDocs: lang === "ja" ? "ドキュメント" : "Docs",
-      pageApi: lang === "ja" ? "APIリファレンス" : "API reference",
+      pageApi: "API",
       nameLink: lang === "ja" ? "名前について" : "About the name",
       pitch:
         lang === "ja"
