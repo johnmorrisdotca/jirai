@@ -24,9 +24,9 @@ const WORDS = {
     shape: "形",
     material: "盤の素材",
     size: "サイズ",
-    grids: { square: "四角", orthogonal: "上下左右", hex: "六角", wrap: "端がつながる" },
+    grids: { square: "正方形", orthogonal: "上下左右", hex: "六角形", wrap: "端がつながる" },
     shapes: { rectangle: "長方形", heart: "ハート", star: "星", hexagon: "六角形" },
-    materials: { wood: "木", ivory: "象牙", slate: "スレート" },
+    materials: { wood: "木", ivory: "象牙色", slate: "石板" },
     credit: "Jirai は MIT ライセンスのオープンソースです。",
   },
 };

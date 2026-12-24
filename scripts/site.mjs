@@ -66,9 +66,9 @@ const page = (await readFile("demo/index.html", "utf8"))
   .replace("<!--frame:header-->", () =>
     headerOf(
       "Square field",
-      "四角の盤",
+      "正方形の盤",
       "Minesweeper on square, hexagonal and joined boards, with no need to guess.",
-      "四角や六角の盤、端がつながる盤で遊ぶ、推測のいらないマインスイーパー。",
+      "正方形や六角形の盤、端がつながる盤で遊ぶ、推測のいらないマインスイーパー。",
     ),
   )
   .replace("<!--frame:credits-->", () => credits)
