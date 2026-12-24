@@ -30,8 +30,7 @@ export function snippet(kind, choice, base = SITE) {
 
   if (kind === "html")
     return `<script type="module" src="${CDN}element-define.js"></script>\n<jirai-board grid="${grid}" shape="${shape}" material="${material}" width="${size}"></jirai-board>`;
-  if (kind === "module")
-    return `${imported}\n\n// ${div}\nmountJirai(document.getElementById("field"), ${options});`;
+  if (kind === "module") return `${imported}\n\n// ${div}\nmountJirai(document.getElementById("field"), ${options});`;
   if (kind === "react")
     return `import { DEFAULT_SETTINGS } from "${PACKAGE}";\nimport { JiraiBoard } from "${PACKAGE}/react";\n\nexport function Field() {\n  return (\n    <JiraiBoard\n      settings={${settings}}\n      material="${material}"\n      style={{ maxWidth: ${size} }}\n    />\n  );\n}`;
   if (kind === "vue")

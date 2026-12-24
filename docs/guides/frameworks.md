@@ -106,7 +106,10 @@ export class FieldComponent implements OnDestroy {
   private field?: ReturnType<typeof mountJirai>;
   constructor() {
     afterNextRender(() => {
-      this.field = mountJirai(this.box.nativeElement, { settings: { ...DEFAULT_SETTINGS, grid: "square", shape: "rectangle" }, material: "wood" });
+      this.field = mountJirai(this.box.nativeElement, {
+        settings: { ...DEFAULT_SETTINGS, grid: "square", shape: "rectangle" },
+        material: "wood",
+      });
     });
   }
   ngOnDestroy() {

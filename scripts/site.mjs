@@ -126,6 +126,7 @@ const builderParts = {
 await writeFile(
   "site/builder.html",
   (await readFile("demo/builder.html", "utf8"))
+    .replace("<!--family:head-->", () => builderParts.builderHead)
     .replace("<!--frame:header-->", () =>
       headerOf(
         "Embed builder",
