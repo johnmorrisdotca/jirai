@@ -82,7 +82,32 @@ await writeFile(
   `${(await readFile(familyCssPath(), "utf8")).trimEnd()}
 
 kazoku-page-header { margin-bottom: 12px; }
-@media (max-width: 999px) { header .intro { flex-basis: 100%; } }
+/* The header keeps the same rows and height in both languages. */
+header .intro {
+  flex: 1 1 0;
+  min-height: 5.25rem;
+}
+header .name a {
+  white-space: nowrap;
+}
+@media (max-width: 1079px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 799px) {
+  header .intro {
+    min-height: 6.75rem;
+  }
+}
+@media (max-width: 480px) {
+  header .intro {
+    min-height: 8.25rem;
+  }
+  header nav a {
+    padding: 0 2px;
+  }
+}
 .card { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
 .card h2 { font-size: 1.05rem; }
 .card p { color: var(--muted); font-size: 0.9rem; }

@@ -1,6 +1,7 @@
 // The demo's "Put it in your page": kazoku-ui's embed panel, filled with the kinds of board, their looks and the code.
 // The panel starts from the field the page is showing and follows it, named in <html data-chosen>.
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
+import "./dist/element-define.js";
 import { embedAddress, snippet, USUAL } from "./snippets.js";
 
 const GRIDS = ["square", "orthogonal", "hex", "wrap"];

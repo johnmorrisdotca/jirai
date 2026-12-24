@@ -35,6 +35,9 @@ test("Put it in your page follows the field on the page, with Size as its last r
   await page.locator('#settings button[type="submit"]').click();
   await expect(page.locator("kazoku-page-header")).toContainText("Hexagonal field");
   await expect(page.locator("#embed-panel jirai-board")).toHaveAttribute("grid", "hex");
+  await expect
+    .poll(() => page.locator("#embed-panel jirai-board").evaluate((el) => (el.shadowRoot ?? el).childElementCount))
+    .toBeGreaterThan(0);
   await expect(code(page)).toContainText('grid="hex"');
   await page.locator('#embed-shape button[data-value="heart"]').click();
   await expect(code(page)).toContainText('shape="heart"');

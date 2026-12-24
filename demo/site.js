@@ -202,8 +202,8 @@ const pageWords = Object.fromEntries(
       nameLink: lang === "ja" ? "名前について" : "About the name",
       pitch:
         lang === "ja"
-          ? "四近傍の直交盤、正方形、六角形、端がつながる盤の地雷パズル。盤の大きさ、地雷の数、素材と印を選び、数字を手がかりに安全なマスを開けましょう。"
-          : "Minesweeper on orthogonal four-neighbour grids, squares, hexagons and a board whose edges join. Choose the size, mine count, material and markers; read the numbers and open every safe cell.",
+          ? "正方形や六角形の盤、端がつながる盤で遊ぶ、推測のいらないマインスイーパー。"
+          : "Minesweeper on square, hexagonal and joined boards, with no need to guess.",
       name:
         lang === "ja" ? "Jirai（地雷）は、地面に埋められた爆弾のこと。" : "Jirai (地雷) is Japanese for a land mine.",
       foot: lang === "ja" ? "数字を手がかりに、地雷を避けます。" : "Read the clues and leave the mines alone.",

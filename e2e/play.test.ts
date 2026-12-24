@@ -4,45 +4,45 @@ test("a verified field, notes, hints, appearance and just-board mode", async ({ 
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?seed=7");
-  await page.locator('[data-cell="40"]').click();
-  await expect(page.locator('[data-cell="40"]')).toHaveAttribute("data-kind", "open", { timeout: 20_000 });
-  await expect(page.locator(".jr-board")).toHaveAttribute("aria-busy", "false");
+  await page.locator('#game [data-cell="40"]').click();
+  await expect(page.locator('#game [data-cell="40"]')).toHaveAttribute("data-kind", "open", { timeout: 20_000 });
+  await expect(page.locator("#game .jr-board")).toHaveAttribute("aria-busy", "false");
   await page.locator('[name="material"]').selectOption("slate");
-  await expect(page.locator(".jr-root")).toHaveAttribute("data-material", "slate");
-  await page.getByRole("button", { name: "Just the board", exact: true }).click();
-  await expect(page.locator("dialog")).toBeVisible();
+  await expect(page.locator("#game .jr-root")).toHaveAttribute("data-material", "slate");
+  await page.locator("#game").getByRole("button", { name: "Just the board", exact: true }).click();
+  await expect(page.locator("#game dialog")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.locator("dialog")).not.toBeVisible();
-  await page.getByRole("button", { name: "Start over", exact: true }).click();
-  await expect(page.locator('[data-cell="40"]')).toHaveAttribute("data-kind", "covered");
-  await page.locator('[data-cell="0"]').focus();
+  await expect(page.locator("#game dialog")).not.toBeVisible();
+  await page.locator("#game").getByRole("button", { name: "Start over", exact: true }).click();
+  await expect(page.locator('#game [data-cell="40"]')).toHaveAttribute("data-kind", "covered");
+  await page.locator('#game [data-cell="0"]').focus();
   await page.keyboard.press("f");
-  await expect(page.locator('[data-cell="0"]')).toHaveAttribute("data-kind", "flag");
+  await expect(page.locator('#game [data-cell="0"]')).toHaveAttribute("data-kind", "flag");
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
-  await expect(page.locator('[data-cell="1"]')).toHaveAttribute("data-kind", "open");
+  await expect(page.locator('#game [data-cell="1"]')).toHaveAttribute("data-kind", "open");
   await page.screenshot({ path: test.info().outputPath("played-field.png"), fullPage: true });
   expect(errors).toEqual([]);
 });
 for (const grid of ["hex", "wrap"])
   test(`${grid} boards and saving a run`, async ({ page }) => {
     await page.goto(`/?grid=${grid}&seed=19`);
-    await page.locator('[data-cell="40"]').click();
-    await expect(page.locator('[data-cell="40"]')).toHaveAttribute("data-kind", "open", { timeout: 20_000 });
-    await expect(page.locator(".jr-root")).toHaveAttribute("data-grid", grid);
+    await page.locator('#game [data-cell="40"]').click();
+    await expect(page.locator('#game [data-cell="40"]')).toHaveAttribute("data-kind", "open", { timeout: 20_000 });
+    await expect(page.locator("#game .jr-root")).toHaveAttribute("data-grid", grid);
     await page.goto("/");
-    await expect(page.locator(".jr-root")).toHaveAttribute("data-grid", grid);
-    await expect(page.locator('[data-cell="40"]')).toHaveAttribute("data-kind", "open");
+    await expect(page.locator("#game .jr-root")).toHaveAttribute("data-grid", grid);
+    await expect(page.locator('#game [data-cell="40"]')).toHaveAttribute("data-kind", "open");
   });
 test("orthogonal rules have their own selection and saved-code version", async ({ page }) => {
   await page.goto("/?grid=orthogonal&seed=19&noGuess=0");
-  await expect(page.locator(".jr-root")).toHaveAttribute("data-grid", "orthogonal");
+  await expect(page.locator("#game .jr-root")).toHaveAttribute("data-grid", "orthogonal");
   await expect(page.locator('[name="grid"] option[value="orthogonal"]')).toHaveCount(1);
-  await page.locator('[data-cell="40"]').click();
-  await expect(page.locator('[data-cell="40"]')).toHaveAttribute("data-kind", "open");
+  await page.locator('#game [data-cell="40"]').click();
+  await expect(page.locator('#game [data-cell="40"]')).toHaveAttribute("data-kind", "open");
   await page.goto("/");
-  await expect(page.locator(".jr-root")).toHaveAttribute("data-grid", "orthogonal");
-  await expect(page.locator('[data-cell="40"]')).toHaveAttribute("data-kind", "open");
+  await expect(page.locator("#game .jr-root")).toHaveAttribute("data-grid", "orthogonal");
+  await expect(page.locator('#game [data-cell="40"]')).toHaveAttribute("data-kind", "open");
 });
 test("four levels set the field, and the old names still do", async ({ page }) => {
   await page.goto("/");
@@ -91,12 +91,12 @@ test("an extra-hard field is dealt in a browser's time, and is a full 40 by 24 b
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?level=extra-hard&seed=7&noGuess=1");
-  await expect(page.locator("[data-cell]")).toHaveCount(960);
+  await expect(page.locator("#game [data-cell]")).toHaveCount(960);
   const started = Date.now();
-  await page.locator('[data-cell="500"]').click();
-  await expect(page.locator('[data-cell="500"]')).toHaveAttribute("data-kind", "open", { timeout: 20_000 });
+  await page.locator('#game [data-cell="500"]').click();
+  await expect(page.locator('#game [data-cell="500"]')).toHaveAttribute("data-kind", "open", { timeout: 20_000 });
   expect(Date.now() - started).toBeLessThan(8_000);
-  await expect(page.locator(".jr-board")).toHaveAttribute("aria-busy", "false");
+  await expect(page.locator("#game .jr-board")).toHaveAttribute("aria-busy", "false");
   await expect(page.locator("#board-subtitle")).toHaveText("40 × 24 · 240 mines");
   expect(errors).toEqual([]);
 });
@@ -134,15 +134,15 @@ test("a huge field is 1,024 squares, dealt and opened in a browser's time, flagg
     await page.locator('[name="height"]').inputValue(),
     await page.locator('[name="mines"]').inputValue(),
   ]).toEqual(["32", "32", "211"]);
-  await expect(page.locator("[data-cell]")).toHaveCount(1024);
+  await expect(page.locator("#game [data-cell]")).toHaveCount(1024);
   const started = Date.now();
-  await page.locator('[data-cell="528"]').click();
-  await expect(page.locator('[data-cell="528"]')).toHaveAttribute("data-kind", "open", { timeout: 20_000 });
+  await page.locator('#game [data-cell="528"]').click();
+  await expect(page.locator('#game [data-cell="528"]')).toHaveAttribute("data-kind", "open", { timeout: 20_000 });
   expect(Date.now() - started).toBeLessThan(8_000);
   await expect(page.locator("#board-subtitle")).toHaveText("32 × 32 · 211 mines");
   // A tap is answered in a frame or two: flag a covered square and wait for the board to show it.
   const waited = await page.evaluate(async () => {
-    const cell = [...document.querySelectorAll<HTMLElement>("[data-cell]")].find(
+    const cell = [...document.querySelectorAll<HTMLElement>("#game [data-cell]")].find(
       (each) => each.dataset.kind === "covered",
     )!;
     const number = cell.dataset.cell!;
@@ -151,7 +151,7 @@ test("a huge field is 1,024 squares, dealt and opened in a browser's time, flagg
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     return {
       ms: performance.now() - at,
-      flagged: document.querySelector<HTMLElement>(`[data-cell="${number}"]`)!.dataset.kind,
+      flagged: document.querySelector<HTMLElement>(`#game [data-cell="${number}"]`)!.dataset.kind,
     };
   });
   expect(waited.flagged).toBe("flag");
