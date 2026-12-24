@@ -8,7 +8,7 @@ import { takePictures } from "./readme-pictures-lib.mjs";
 
 const GAME = ".play-panel";
 const address = (query, lang = "en") => `/?lang=${lang}&help=off&seed=7&noGuess=1&${query}`;
-const opened = (cell) => `[data-cell="${cell}"][data-kind="open"]`;
+const opened = (cell) => `#game [data-cell="${cell}"][data-kind="open"]`;
 const scrollTo = (selector) => (page) =>
   page
     .locator(selector)
@@ -69,9 +69,9 @@ await takePictures({
       ready: opened(40),
       target: GAME,
       async prepare(page) {
-        const before = await page.locator(".jr-status").textContent();
-        await page.getByRole("button", { name: "Hint", exact: true }).click();
-        await page.waitForFunction((was) => document.querySelector(".jr-status")?.textContent !== was, before);
+        const before = await page.locator("#game .jr-status").textContent();
+        await page.locator("#game").getByRole("button", { name: "Hint", exact: true }).click();
+        await page.waitForFunction((was) => document.querySelector("#game .jr-status")?.textContent !== was, before);
       },
     },
     // Slate and flowers on a phone, a few cells marked.
@@ -82,7 +82,7 @@ await takePictures({
       ready: opened(40),
       target: GAME,
       async prepare(page) {
-        for (const cell of [0, 8, 72]) await page.locator(`[data-cell="${cell}"]`).click({ button: "right" });
+        for (const cell of [0, 8, 72]) await page.locator(`#game [data-cell="${cell}"]`).click({ button: "right" });
       },
     },
   ],
