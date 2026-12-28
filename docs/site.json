@@ -4,6 +4,11 @@
     "en": "Deal seeded minefields, prove hints from visible clues and mount square, orthogonal, hexagonal or wraparound boards.",
     "ja": "シード付きの地雷の盤を作り、見える数字からヒントを証明し、四角・四近傍・六角・端がつながる盤で遊べます。"
   },
+  "credits": {
+    "en": "The fields, the hints and the drawing are the Jirai package's own (MIT).",
+    "ja": "盤の作成、ヒント、描画には、Jirai パッケージ（MIT）を使っています。",
+    "href": "https://github.com/johnmorrisdotca/jirai/blob/main/LICENSE"
+  },
   "name": {
     "en": "Jirai is the Japanese word 地雷 for a land mine.",
     "ja": "「地雷」は、地面に埋められた爆弾のことです。"

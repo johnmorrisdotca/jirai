@@ -33,7 +33,8 @@ test("Put it in your page follows the field on the page, with Size as its last r
   await page.goto("http://jirai.test/?language=en&seed=7");
   await page.locator('#settings select[name="grid"]').selectOption("hex");
   await page.locator('#settings button[type="submit"]').click();
-  await expect(page.locator("kazoku-page-header")).toContainText("Hexagonal field");
+  await expect(page.locator("#board-title")).toHaveText("Hexagonal field");
+  await page.locator('[data-family-tabs] [role="tab"][aria-controls="use"]').click();
   await expect(page.locator("#embed-panel jirai-board")).toHaveAttribute("grid", "hex");
   await expect
     .poll(() => page.locator("#embed-panel jirai-board").evaluate((el) => (el.shadowRoot ?? el).childElementCount))
@@ -49,7 +50,11 @@ test("Put it in your page follows the field on the page, with Size as its last r
   await expect(page.locator("#put-title")).toHaveText("自分のページに入れる");
   await expect(page.locator("#embed-shape-label")).toHaveText("形");
   const card = await page.locator("section.card").boundingBox();
-  const credits = await page.locator("kazoku-page-credits").boundingBox();
+  const footer = page.locator("footer.fam-foot");
+  await expect(footer.locator(".fam-notes")).toContainText(
+    "盤の作成、ヒント、描画には、Jirai パッケージ（MIT）を使っています。",
+  );
+  const credits = await footer.boundingBox();
   expect(Math.round(credits.y - card.y - card.height)).toBe(24);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth)).toBe(true);
   expect(errors).toEqual([]);

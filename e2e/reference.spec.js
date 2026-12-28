@@ -21,15 +21,17 @@ test("the API reference covers every entry and fits a phone", async ({ page }) =
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("http://reference.test/api.html");
-    await expect(page.locator("h1")).toContainText(id[0].toUpperCase() + id.slice(1));
+    await expect(page.locator("main h1")).toContainText(id[0].toUpperCase() + id.slice(1));
     await expect(page.locator(".api-entry")).toHaveCount(Object.keys(pkg.exports).length);
     expect(await page.locator(".api-entry article h3 a").count()).toBeGreaterThan(20);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.locator("#main-newGame h3 a").click();
-    await expect(page.locator("h1")).toContainText("newGame");
+    await expect(page.locator("main h1")).toContainText("newGame");
     await expect(page.locator("main pre").first()).toBeVisible();
-    await page.locator("kazoku-menu.fam-menu button.opener").click();
-    await expect(page.locator(`a[href="https://www.npmjs.com/package/${pkg.name}"]`)).toBeVisible();
+    const menu = page.locator("header kazoku-menu.fam-menu");
+    await menu.locator("button.opener").click();
+    await expect(menu.locator(`a[href="https://www.npmjs.com/package/${pkg.name}"]`)).toBeVisible();
+    await page.keyboard.press("Escape");
     await page.locator("header .lang button.lang-opener").click();
     await page.locator('header .lang a[data-lang="ja"]').click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");

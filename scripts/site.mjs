@@ -10,6 +10,7 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
@@ -33,13 +34,8 @@ const headerOf = (what, whatJa, description, descriptionJa) =>
     en: { name: "Jirai 地雷", what, description },
     ja: { name: "地雷 Jirai", what: whatJa, description: descriptionJa },
   });
-const credits = pageCreditsHtml(
-  {
-    en: ["The fields, the hints and the drawing are the Jirai package's own (MIT)."],
-    ja: ["盤の作成、ヒント、描画には、Jirai パッケージ（MIT）を使っています。"],
-  },
-  { href: "https://github.com/johnmorrisdotca/jirai/blob/main/LICENSE" },
-);
+const { credits } = JSON.parse(await readFile("docs/site.json", "utf8"));
+const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href });
 await rm("site", { recursive: true, force: true });
 await mkdir("site", { recursive: true });
 await cp("demo", "site", { recursive: true });
@@ -58,64 +54,20 @@ const head = `${familyHead({
 const parts = {
   header: familyHeader({ id, links }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
-const page = (await readFile("demo/index.html", "utf8"))
-  .replace("<!--family:head-->", () => head)
-  .replace("<!--frame:header-->", () =>
-    headerOf(
-      "Square field",
-      "正方形の盤",
-      "Minesweeper on square, hexagonal and joined boards, with no need to guess.",
-      "正方形や六角形の盤、端がつながる盤で遊ぶ、推測のいらないマインスイーパー。",
-    ),
-  )
-  .replace("<!--frame:credits-->", () => credits)
-  .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => parts[key]);
+const page = withFamilyTabs(
+  (await readFile("demo/index.html", "utf8"))
+    .replace("<!--family:head-->", () => head)
+    .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => parts[key]),
+  { id, api: "api.html" },
+);
 await writeFile("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 const theme = await readFile("demo/jirai-theme.css", "utf8");
-await writeFile(
-  "site/family.css",
-  `${(await readFile(familyCssPath(), "utf8")).trimEnd()}
-
-kazoku-page-header { margin-bottom: 12px; }
-/* The header keeps the same rows and height in both languages. */
-header .intro {
-  flex: 1 1 0;
-  min-height: 5.25rem;
-}
-header .name a {
-  white-space: nowrap;
-}
-@media (max-width: 1079px) {
-  header .intro {
-    flex-basis: 100%;
-  }
-}
-@media (max-width: 799px) {
-  header .intro {
-    min-height: 6.75rem;
-  }
-}
-@media (max-width: 480px) {
-  header .intro {
-    min-height: 8.25rem;
-  }
-  header nav a {
-    padding: 0 2px;
-  }
-}
-.card { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
-.card h2 { font-size: 1.05rem; }
-.card p { color: var(--muted); font-size: 0.9rem; }
-.card ~ kazoku-page-credits { display: block; margin-top: 24px; }
-.embed-options { display: grid; gap: 8px; }
-.embed-options fieldset { min-inline-size: 0; margin: 0; }
-`,
-);
+await cp(familyCssPath(), "site/family.css");
 await writeFile("site/api.css", `${API_CSS}\n${theme}`);
 await writeFile(
   "site/api.html",
@@ -129,7 +81,7 @@ await writeFile(
       "Every export of the Jirai package, with its signature and documentation.",
       "Jirai パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
     ),
-    credits,
+    footer,
   }),
 );
 
@@ -145,7 +97,7 @@ const builderParts = {
   }),
   builderHeader: familyHeader({ id, links }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
 await writeFile(
@@ -160,7 +112,7 @@ await writeFile(
         "地雷の盤を選び、プレビューを確認して、埋め込み用のコードをコピーできます。",
       ),
     )
-    .replace("<!--frame:credits-->", () => credits)
+    .replace("<!--frame:credits-->", () => builderParts.footer)
     .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => builderParts[key]),
 );
 

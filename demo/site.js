@@ -21,7 +21,7 @@ const sizeOfLevel = (value, board) => {
 };
 
 import { mountJirai } from "./dist/play-entry.js";
-import { PAGE_WORDS } from "./words.js";
+import { BOARD_TITLES, PAGE_WORDS } from "./words.js";
 
 const form = document.querySelector("#settings");
 const notice = document.querySelector("#notice");
@@ -67,8 +67,7 @@ const options = {
     } catch {
       /* A host may deny storage. */
     }
-    document.querySelector("#board-subtitle").textContent =
-      `${game.settings.width} × ${game.settings.height} · ${game.settings.mines} ${language === "ja" ? "地雷" : "mines"}`;
+    subtitle(game.settings);
   },
   onError(error) {
     notice.textContent = error.message;
@@ -84,27 +83,18 @@ for (const name of ["width", "height", "mines", "seed", "grid", "shape", "openin
   form.elements[name].value = restored[name] ?? "rectangle";
 form.elements.noGuess.checked = restored.noGuess;
 syncPreset();
-function heading() {
-  document.querySelector("#board-title").textContent = (
-    language === "ja"
-      ? { square: "正方形の盤", orthogonal: "直交の盤", hex: "六角形の盤", wrap: "つながる盤" }
-      : { square: "Square field", orthogonal: "Orthogonal field", hex: "Hexagonal field", wrap: "Wraparound field" }
-  )[table.game().settings.grid];
-  name();
+function subtitle({ width, height, mines }) {
+  document.querySelector("#board-subtitle").textContent =
+    `${width} × ${height} · ${language === "ja" ? `${PAGE_WORDS.mines.ja}${mines}` : `${mines} ${PAGE_WORDS.mines[language]}`}`;
 }
-/** The header line and the embed panel follow the field on the page. */
-function name() {
+function heading() {
+  const { grid } = table.game().settings;
+  document.querySelector("#board-title").textContent = BOARD_TITLES[grid][language];
+  updateEmbed();
+}
+/** The embed panel follows the field on the page. */
+function updateEmbed() {
   const { grid, shape } = table.game().settings;
-  const header = document.querySelector("kazoku-page-header");
-  const titles = {
-    en: { square: "Square field", orthogonal: "Orthogonal field", hex: "Hexagonal field", wrap: "Wraparound field" },
-    ja: { square: "正方形の盤", orthogonal: "直交の盤", hex: "六角形の盤", wrap: "つながる盤" },
-  };
-  if (header)
-    header.texts = {
-      en: { name: "Jirai 地雷", what: titles.en[grid], description: header.getAttribute("description") },
-      ja: { name: "地雷 Jirai", what: titles.ja[grid], description: header.getAttribute("description-ja") },
-    };
   document.documentElement.dataset.chosen = JSON.stringify({ grid, shape, material: form.elements.material.value });
 }
 heading();
@@ -139,7 +129,7 @@ for (const name of ["width", "height", "mines"]) form.elements[name].addEventLis
 for (const key of ["material", "pieces"])
   form.elements[key].addEventListener("change", () => {
     table.set(appearance());
-    name();
+    updateEmbed();
   });
 document.querySelector("#random").addEventListener("click", () => {
   form.elements.seed.value = crypto.getRandomValues(new Uint32Array(1))[0];
@@ -163,13 +153,14 @@ document.querySelector("#share").addEventListener("click", async () => {
   const game = table.game();
   const url = new URL(location.href);
   url.search = "";
+  url.hash = "";
   for (const [key, value] of Object.entries({ ...game.settings, ...appearance() }))
     url.searchParams.set(key, typeof value === "boolean" ? (value ? "1" : "0") : String(value));
   if (game.board) url.searchParams.set("first", String(game.board.first));
   url.searchParams.set("lang", language);
   try {
     await navigator.clipboard.writeText(url.href);
-    notice.textContent = "Link copied. It includes the seed and the opening cell.";
+    notice.textContent = PAGE_WORDS.copied[language];
   } catch {
     notice.textContent = url.href;
   }
@@ -180,14 +171,7 @@ if (params.has("first")) table.play(Number(params.get("first")));
 function translate() {
   document.documentElement.lang = language;
   document.querySelector(".field-kanji").hidden = language === "ja";
-  document.querySelectorAll("[data-say]").forEach((el) => {
-    const words = PAGE_WORDS[el.dataset.say];
-    if (words) el.textContent = words[language];
-  });
-
-  const settings = table.game().settings;
-  document.querySelector("#board-subtitle").textContent =
-    `${settings.width} × ${settings.height} · ${settings.mines} ${language === "ja" ? "地雷" : "mines"}`;
+  subtitle(table.game().settings);
   heading();
 }
 translate();
@@ -195,26 +179,13 @@ translate();
 const pageWords = Object.fromEntries(
   ["en", "ja"].map((lang) => [
     lang,
-    {
-      ...Object.fromEntries(Object.entries(PAGE_WORDS).map(([key, value]) => [key, value[lang]])),
-      pageDocs: lang === "ja" ? "ドキュメント" : "Docs",
-      pageApi: "API",
-      nameLink: lang === "ja" ? "名前について" : "About the name",
-      pitch:
-        lang === "ja"
-          ? "正方形や六角形の盤、端がつながる盤で遊ぶ、推測のいらないマインスイーパー。"
-          : "Minesweeper on square, hexagonal and joined boards, with no need to guess.",
-      name:
-        lang === "ja" ? "Jirai（地雷）は、地面に埋められた爆弾のこと。" : "Jirai (地雷) is Japanese for a land mine.",
-      foot: lang === "ja" ? "数字を手がかりに、地雷を避けます。" : "Read the clues and leave the mines alone.",
-    },
+    Object.fromEntries(Object.entries(PAGE_WORDS).map(([key, value]) => [key, value[lang]])),
   ]),
 );
 const pageLanguage = globalThis.familyLanguage({
   id: "jirai",
   words: pageWords,
   onChange: (lang) => {
-    docsLink(lang);
     language = lang;
     translate();
     table.set(appearance());
@@ -283,10 +254,3 @@ form.elements.grid.addEventListener("change", () => {
   if (levelOf(form.elements.preset.value) && form.elements.shape.value !== "rectangle") applyLevel();
 });
 shapeLimits();
-
-function docsLink(lang) {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
-}
-docsLink(pageLanguage.lang);
