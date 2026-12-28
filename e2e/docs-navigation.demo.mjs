@@ -27,12 +27,19 @@ for (const path of ["/", "/builder.html"]) {
   test(`Docs follows the selected language on ${path}`, async ({ page }) => {
     const errors = await serve(page);
     await page.goto(`http://jirai.test${path}?lang=ja&seed=42`);
-    const docs = page.locator('[data-say="pageDocs"]');
+    const menu = page.locator("header kazoku-menu.fam-menu");
+    const phone = (await page.evaluate(() => window.innerWidth)) < 700;
+    const docs = (phone ? menu.locator(".fam-menu-pages a") : page.locator("header nav > a")).and(
+      page.locator('[data-say="pageDocs"]'),
+    );
+    if (phone) await menu.locator("button.opener").click();
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
+    if (phone) await page.keyboard.press("Escape");
     await language(page, "en");
     await expect(docs).toHaveAttribute("href", "docs/index.html");
     await language(page, "ja");
+    if (phone) await menu.locator("button.opener").click();
     await docs.click();
     await expect(page).toHaveURL("http://jirai.test/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
@@ -42,15 +49,19 @@ for (const path of ["/", "/builder.html"]) {
 test("API anchors lead through a reference and back to the native table", async ({ page }) => {
   const errors = await serve(page);
   await page.goto("http://jirai.test/api.html");
-  await expect(page.locator("h1")).toHaveText("Jirai API: every export");
+  await expect(page.locator("main h1")).toHaveText("Jirai API: every export");
   expect(await page.locator("article[id]").count()).toBeGreaterThan(40);
   await page.locator("#main-newGame h3 a").click();
-  await expect(page.locator("h1")).toContainText("newGame");
+  await expect(page.locator("main h1")).toContainText("newGame");
   await expect(page.locator("main")).toContainText("settings");
   await page.locator("header .lang button.lang-opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  await page.getByRole("link", { name: "デモ", exact: true }).click();
+  const menu = page.locator("header kazoku-menu.fam-menu");
+  const phone = (await page.evaluate(() => window.innerWidth)) < 700;
+  if (phone) await menu.locator("button.opener").click();
+  const links = phone ? menu.locator(".fam-menu-pages a") : page.locator("header nav > a");
+  await links.and(page.getByRole("link", { name: "デモ", exact: true })).click();
   await expect(page.locator("#game .jr-board")).toBeVisible();
   expect(errors).toEqual([]);
 });

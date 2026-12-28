@@ -36,5 +36,5 @@ open a *Fix a translation* issue with the string's name.
 | `overlap` | Compare the overlapping clues. | 重なった手がかりを比べましょう。 |
 | `total` | The total mine count settles it. | 地雷の総数から確定できます。 |
 | `enumeration` | Every consistent arrangement gives the same answer. | 可能な配置すべてで同じ答えになります。 |
-| `help` | Tap to open; right-click or hold to mark. Use the arrows to move, Enter to open, F or Space to mark. Tap an open number to clear its neighbours when the flags match. | タップで開く、右クリックか長押しで印を付けます。矢印キーで移動、Enterで開く、FかSpaceで印を付けます。旗の数が合う数字をタップすると周囲が開きます。 |
+| `help` | Tap to open; right-click or hold to mark. Use the arrows to move, Enter to open, F or Space to mark. Tap an open number to clear its neighbours when the flags match. | タップで開く、右クリックか長押しで印を付けます。矢印キーで移動、Enterで開き、FかSpaceで印を付けます。旗の数が合う数字をタップすると周囲が開きます。 |
 | `error` | A verified board was not found. Try another seed, an opening elsewhere, or fewer mines. | 推測なしで解ける盤が見つかりませんでした。別のシード、別の開始マス、または少ない地雷で試してください。 |

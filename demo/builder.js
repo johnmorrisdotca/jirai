@@ -163,7 +163,6 @@ const page = globalThis.familyLanguage({
   id: "jirai",
   words,
   onChange: () => {
-    docsLink();
     mounted?.draw();
   },
 });
@@ -243,10 +242,3 @@ mounted = builder.mount({
     };
   },
 });
-
-function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
-}
-docsLink();
