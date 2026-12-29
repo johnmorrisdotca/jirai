@@ -23,8 +23,12 @@ test("the builder keeps all nine formats, the field controls, the preview and th
   await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
   await expect(panel.locator('[slot="actions"]')).toHaveText(["Copy a link to this field", "Start again"]);
   await expect(panel.locator('[part="note"]')).toHaveText(
-    "Only choices that differ from the defaults are included in the code.",
+    "The code always includes columns, rows and display size. The iframe and its URL also include the language.",
   );
+  const code = panel.locator('[part="code"]');
+  await expect(code).toContainText('cols="9"');
+  await expect(code).toContainText('rows="9"');
+  await expect(code).toContainText('size="medium"');
   await expect(panel.locator('[part="credits"]')).toContainText("Jirai is open source under the MIT licence.");
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/index.html");
   await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\/\?.*size=medium/);
@@ -57,16 +61,55 @@ test("copying a field keeps its chosen tab and size, and starting again restores
   await expect(code).toContainText("size=medium");
 });
 
-test("an invalid date disables copying until the field is valid again", async ({ page }) => {
+test("an invalid date preserves the clipboard even when Copy is pressed immediately", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/builder.html?lang=en");
   const panel = page.getByTestId("bld-embed");
-  await page.locator("#opt-daily").fill("2026-02-30");
+  const copy = panel.locator('[part="copy"]');
+  await expect(panel.locator('[part="code"]')).toContainText("jirai-board");
+  await page.evaluate(() => navigator.clipboard.writeText("Keep this"));
+  await page.evaluate(() => {
+    const daily = document.querySelector<HTMLInputElement>("#opt-daily")!;
+    const button = document.querySelector("#bld-embed")!.shadowRoot!.querySelector<HTMLButtonElement>('[part="copy"]')!;
+    daily.value = "2026-02-30";
+    daily.dispatchEvent(new Event("input", { bubbles: true }));
+    button.click();
+  });
   await expect(page.getByTestId("bld-note")).toContainText("Use a real UTC date");
   await expect(panel.locator('[part="code"]')).toHaveText("");
-  await expect(panel.locator('[part="copy"]')).toBeDisabled();
+  await expect(copy).toBeDisabled();
+  await expect(panel.locator('[part="open"]')).toBeHidden();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("Keep this");
   await page.getByTestId("bld-reset").click();
   await expect(panel.locator('[part="code"]')).toContainText("jirai-board");
-  await expect(panel.locator('[part="copy"]')).toBeEnabled();
+  await expect(copy).toBeEnabled();
+  await expect(panel.locator('[part="open"]')).toBeVisible();
+});
+
+test("the play link stays hidden until the field has room for its mines", async ({ page }) => {
+  await page.goto("/builder.html?lang=en#make=board&cols=3&rows=3&mines=10");
+  const panel = page.getByTestId("bld-embed");
+  const open = panel.locator('[part="open"]');
+  await expect(page.getByTestId("bld-note")).toContainText("Choose a valid field");
+  await expect(panel.locator('[part="code"]')).toHaveText("");
+  await expect(open).toBeHidden();
+  await expect(open).not.toHaveAttribute("href", /.*/);
+  await page.locator("#opt-mines").fill("1");
+  await expect(open).toBeVisible();
+  await expect(open).toHaveAttribute("href", /cols=3&rows=3&mines=1/);
+});
+
+test("the play link and iframe URL use the page language unless the field sets its own", async ({ page }) => {
+  await page.goto("/builder.html?lang=ja#make=board&cols=9&rows=9&size=medium&show=url");
+  const panel = page.getByTestId("bld-embed");
+  const code = panel.locator('[part="code"]');
+  const open = panel.locator('[part="open"]');
+  await expect(code).toContainText("lang=ja");
+  const url = (await code.textContent())!;
+  await expect(open).toHaveAttribute("href", url.replace("https://johnmorrisdotca.github.io/jirai/", ""));
+  await page.locator('#opt-lang [data-value="fr"]').click();
+  await expect(code).toContainText("lang=fr");
+  await expect(open).toHaveAttribute("href", /lang=fr/);
 });
 
 test("the shared builder writes each format in Japanese without page overflow", async ({ page }) => {
@@ -77,6 +120,9 @@ test("the shared builder writes each format in Japanese without page overflow", 
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   const panel = page.getByTestId("bld-embed");
   await expect(panel.locator('[part="copy"]')).toHaveText("コードをコピー");
+  await expect(panel.locator('[part="note"]')).toHaveText(
+    "コードには列数、行数、表示の大きさが必ず入ります。iframeとそのURLには言語も入ります。",
+  );
   await expect(panel.locator('[slot="actions"]')).toHaveText(["この盤へのリンクをコピー", "最初からやり直す"]);
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
   await expect(panel.locator('[part="credits"]')).toContainText("Jirai は MIT ライセンスのオープンソースです。");

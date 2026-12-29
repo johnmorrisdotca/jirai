@@ -18,6 +18,8 @@ const words = {
     makerBoardSays: "A playable field with square, hexagonal or joined edges.",
     copyLink: "Copy a link to this field",
     credit: "Jirai is open source under the MIT licence.",
+    onlyDifferent:
+      "The code always includes columns, rows and display size. The iframe and its URL also include the language.",
     badSettings:
       "Choose a valid field: enough active cells for the mines, at most 2,400 cells, and rectangular shape for wrap.",
     badDay: "Use a real UTC date written YYYY-MM-DD, today or off.",
@@ -34,6 +36,7 @@ const words = {
     makerBoardSays: "四角、六角、または端がつながる盤で遊べます。",
     copyLink: "この盤へのリンクをコピー",
     credit: "Jirai は MIT ライセンスのオープンソースです。",
+    onlyDifferent: "コードには列数、行数、表示の大きさが必ず入ります。iframeとそのURLには言語も入ります。",
     badSettings:
       "地雷を置けるマス数の盤を選んでください。マス数の上限は2,400です。端がつながる盤では長方形を使います。",
     badDay: "実在する日付をYYYY-MM-DD形式で入力するか、todayまたはoffを指定してください。UTCの日付を使います。",
@@ -164,6 +167,14 @@ for (const name of ["onChange", "onFinish", "onError"])
 let mounted;
 const panel = globalThis.document.getElementById("bld-embed");
 const copy = panel.shadowRoot.querySelector('[part="copy"]');
+// A pending edit can clear the code after the click has already started.
+copy.addEventListener(
+  "click",
+  (event) => {
+    if (panel.code === "") event.stopImmediatePropagation();
+  },
+  true,
+);
 const docsHref = (lang) => (lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 const page = globalThis.familyLanguage({
   id: "jirai",
@@ -227,6 +238,11 @@ const builder = familyEmbedBuilder({
     return undefined;
   },
 });
+const embedAddress = builder.embedAddress;
+builder.embedAddress = (list, settings, maker) => {
+  if (problem(settings) !== null) return null;
+  return embedAddress(list, { ...settings, lang: settings.lang ?? page.lang }, maker);
+};
 builder.validateCoverage({ board: JiraiElement.observedAttributes, mount: JIRAI_EMBED_OPTION_KEYS });
 mounted = builder.mount({
   words,
