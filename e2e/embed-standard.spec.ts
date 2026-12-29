@@ -1,18 +1,94 @@
 import { expect, test } from "@playwright/test";
 
+test("the builder keeps all nine formats, the field controls, the preview and the three actions", async ({ page }) => {
+  await page.goto("/builder.html?lang=en");
+  const panel = page.getByTestId("bld-embed");
+  await expect(panel.getByRole("tab")).toHaveText([
+    "Custom element",
+    "iframe",
+    "ES module",
+    "React 19",
+    "Vue",
+    "Svelte",
+    "Angular",
+    "Plain HTML",
+    "iframe URL",
+  ]);
+  await expect(page.locator("#bld-groups [data-option]")).toHaveCount(17);
+  await expect(page.locator("#opt-size button")).toHaveText(["small", "medium", "large"]);
+  await expect(page.locator("jirai-board")).toHaveCount(1);
+  await expect(page.locator("#bld-stage jirai-board")).toBeVisible();
+  await expect(panel.locator('[part="preview"]')).toBeHidden();
+  await expect(panel.locator('[part="size"]')).toBeHidden();
+  await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
+  await expect(panel.locator('[slot="actions"]')).toHaveText(["Copy a link to this field", "Start again"]);
+  await expect(panel.locator('[part="note"]')).toHaveText(
+    "Only choices that differ from the defaults are included in the code.",
+  );
+  await expect(panel.locator('[part="credits"]')).toContainText("Jirai is open source under the MIT licence.");
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/index.html");
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\/\?.*size=medium/);
+});
+
+test("copying a field keeps its chosen tab and size, and starting again restores the preview", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/builder.html?lang=en");
+  const panel = page.getByTestId("bld-embed");
+  const code = panel.locator('[part="code"]');
+  await page.locator('#opt-size [data-value="small"]').click();
+  await panel.getByRole("tab", { name: "iframe URL" }).click();
+  await expect(code).toContainText("size=small");
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /size=small/);
+  await panel.locator('[part="copy"]').click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(await code.textContent());
+  await page.getByTestId("bld-link").click();
+  await expect(page.getByTestId("bld-copied")).toHaveText("The link is copied.");
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toBe(page.url());
+  await expect(page).toHaveURL(/#make=board&.*size=small&.*show=url/);
+  await page.reload();
+  await expect(panel.getByRole("tab", { name: "iframe URL" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#bld-stage jirai-board")).toHaveAttribute("size", "small");
+  await page.getByTestId("bld-reset").click();
+  await expect(page.locator("#bld-stage jirai-board")).toHaveAttribute("size", "medium");
+  await expect(code).toContainText("size=medium");
+});
+
+test("an invalid date disables copying until the field is valid again", async ({ page }) => {
+  await page.goto("/builder.html?lang=en");
+  const panel = page.getByTestId("bld-embed");
+  await page.locator("#opt-daily").fill("2026-02-30");
+  await expect(page.getByTestId("bld-note")).toContainText("Use a real UTC date");
+  await expect(panel.locator('[part="code"]')).toHaveText("");
+  await expect(panel.locator('[part="copy"]')).toBeDisabled();
+  await page.getByTestId("bld-reset").click();
+  await expect(panel.locator('[part="code"]')).toContainText("jirai-board");
+  await expect(panel.locator('[part="copy"]')).toBeEnabled();
+});
+
 test("the shared builder writes each format in Japanese without page overflow", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage jirai-board [data-cell]")).toHaveCount(81);
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
-  await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
+  const panel = page.getByTestId("bld-embed");
+  await expect(panel.locator('[part="copy"]')).toHaveText("コードをコピー");
+  await expect(panel.locator('[slot="actions"]')).toHaveText(["この盤へのリンクをコピー", "最初からやり直す"]);
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
+  await expect(panel.locator('[part="credits"]')).toContainText("Jirai は MIT ライセンスのオープンソースです。");
   for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
-    await page.locator(`#bld-formats [data-format="${format}"]`).click();
-    await expect(page.locator("#bld-code")).not.toHaveText("");
+    const tab = panel.locator(`[data-kind="${format}"]`);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    const expected = format === "url" || format === "iframe" ? "/embed/" : "jirai-board";
+    await expect(panel.locator('[part="code"]')).toContainText(expected);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   expect(errors).toEqual([]);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test("daily fields repeat after the same first opening and events cross shadow roots", async ({ page }) => {
@@ -89,8 +165,9 @@ test("reflected aliases preserve appearance changes and legacy dimensions", asyn
 test("copied iframe forwards JSON detail and ignores malformed parameters", async ({ page, baseURL }) => {
   await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage [data-cell]")).toHaveCount(81);
-  await page.locator('#bld-formats [data-format="iframe"]').click();
-  const code = (await page.locator("#bld-code").textContent())!
+  const panel = page.getByTestId("bld-embed");
+  await panel.getByRole("tab", { name: "iframe", exact: true }).click();
+  const code = (await panel.locator('[part="code"]').textContent())!
     .replaceAll("https://johnmorrisdotca.github.io/jirai/", `${baseURL}/`)
     .replace('loading="lazy"', "");
   await page.route(`${baseURL}/article.html`, (route) =>

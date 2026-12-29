@@ -2,6 +2,7 @@ import { JIRAI_EMBED_OPTION_KEYS, JiraiElement } from "./dist/element.js";
 import { embedDay } from "./dist/embed-day.js";
 import { DEFAULT_SETTINGS, VERSION, validSettings } from "./dist/index.js";
 import "./dist/element-define.js";
+import "./kazoku-embed-panel.js";
 import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
 
 const words = {
@@ -16,6 +17,7 @@ const words = {
     makerBoard: "A minefield",
     makerBoardSays: "A playable field with square, hexagonal or joined edges.",
     copyLink: "Copy a link to this field",
+    credit: "Jirai is open source under the MIT licence.",
     badSettings:
       "Choose a valid field: enough active cells for the mines, at most 2,400 cells, and rectangular shape for wrap.",
     badDay: "Use a real UTC date written YYYY-MM-DD, today or off.",
@@ -31,6 +33,7 @@ const words = {
     makerBoard: "地雷の盤",
     makerBoardSays: "四角、六角、または端がつながる盤で遊べます。",
     copyLink: "この盤へのリンクをコピー",
+    credit: "Jirai は MIT ライセンスのオープンソースです。",
     badSettings:
       "地雷を置けるマス数の盤を選んでください。マス数の上限は2,400です。端がつながる盤では長方形を使います。",
     badDay: "実在する日付をYYYY-MM-DD形式で入力するか、todayまたはoffを指定してください。UTCの日付を使います。",
@@ -159,10 +162,14 @@ const leftOut = {
 for (const name of ["onChange", "onFinish", "onError"])
   leftOut[`mount.${name}`] = "Host callbacks belong to options; native events carry the same detail.";
 let mounted;
+const panel = globalThis.document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
+const docsHref = (lang) => (lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 const page = globalThis.familyLanguage({
   id: "jirai",
   words,
-  onChange: () => {
+  onChange: (lang) => {
+    panel.docsHref = docsHref(lang);
     mounted?.draw();
   },
 });
@@ -195,6 +202,8 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/jirai/",
   title: "Jirai · Minesweeper",
   titleJa: "地雷の埋め込み",
+  docsHref: docsHref(page.lang),
+  credits: ({ lang }) => words[lang].credit,
   options,
   leftOut,
   groups: { board: { en: "The field", ja: "盤の設定" } },
@@ -224,8 +233,10 @@ mounted = builder.mount({
   language: () => page,
   initial: { board: { cols: 9, rows: 9, size: "medium", lang: page.lang } },
   renderPreview: ({ stage, attrs, settings, note, say }) => {
-    if (problem(settings) !== null) {
-      note.textContent = say(problem(settings));
+    const error = problem(settings);
+    copy.disabled = error !== null;
+    if (error !== null) {
+      note.textContent = say(error);
       return { destroy: () => undefined };
     }
     const board = globalThis.document.createElement("jirai-board");

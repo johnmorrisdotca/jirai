@@ -38,7 +38,13 @@ for (const path of ["/", "/builder.html"]) {
     if (phone) await page.keyboard.press("Escape");
     await language(page, "en");
     await expect(docs).toHaveAttribute("href", "docs/index.html");
+    if (path === "/builder.html") {
+      await expect(page.locator('#bld-embed [part="docs"]')).toHaveAttribute("href", "docs/index.html");
+    }
     await language(page, "ja");
+    if (path === "/builder.html") {
+      await expect(page.locator('#bld-embed [part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
+    }
     if (phone) await menu.locator("button.opener").click();
     await docs.click();
     await expect(page).toHaveURL("http://jirai.test/docs/ja/index.html");
