@@ -6,6 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-29
+
+### Changed
+
+- The embed builder now puts the field link and Start again beside Copy code. The panel keeps all nine formats and adds links to the playable field and the docs, plus a credit line. / 埋め込みビルダーで、「この盤へのリンクをコピー」と「最初からやり直す」を「コードをコピー」の横に移しました。9つの形式はそのままに、遊べる盤とドキュメントへのリンク、クレジットを加えました。
+- Invalid settings hide the play link and disable Copy code. The play link uses the same language as the iframe URL. / 設定に誤りがあると、遊べる盤へのリンクが消え、「コードをコピー」が使えなくなります。遊べる盤へのリンクには、iframe の URL と同じ言語が使われます。
+
 ## [0.6.2] - 2026-12-28
 
 ### Changed

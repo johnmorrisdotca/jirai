@@ -19,6 +19,12 @@ board.destroy();
 
 `play`, `hint`, `restart`, `load`, `set` and `destroy` use the native implementation. Host code owns persistence. Trusted host callbacks receive native game data, while the frame’s public messages follow the narrower embed contract. Validate message origin/source before using it.
 
-## Copy a builder recipe
+## Copy code from the builder
 
-Choose topology, level/dimensions, shape, seed/day, opening, no-guess generation, material, pieces, language and controls. Invalid settings are refused. The builder supplies version-pinned frames, custom elements, module and framework recipes. Read the [complete embed guide](../embeds.md) for reflected aliases, day behavior and events. Docs follows initial/live page language, and API export anchors remain available.
+Choose a field in the [embed builder](https://johnmorrisdotca.github.io/jirai/builder.html?lang=en). Set the grid, shape, display size and width beside the preview. If the settings are invalid, the preview shows what to fix.
+
+Under **The code**, choose Custom element, iframe, ES module, React 19, Vue, Svelte, Angular, Plain HTML or iframe URL. **Copy code** copies the text in the selected tab. **Open the embed page** lets you play the field in a separate tab.
+
+**Copy a link to this field** saves your settings and the selected tab in a link back to the builder. **Start again** resets the field. **Read the docs** opens the guides in the current language. The credit line gives the licence.
+
+Read the [complete embed guide](../embeds.md) for reflected aliases, day behavior and events.

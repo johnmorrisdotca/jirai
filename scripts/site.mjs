@@ -134,6 +134,13 @@ await bundle({
   },
   outfile: "site/page-frame.js",
 });
+await bundle({
+  stdin: {
+    contents: 'import "@johnmorrisdotca/kazoku-ui/embed-panel/define";',
+    resolveDir: ".",
+  },
+  outfile: "site/kazoku-embed-panel.js",
+});
 // The demo's "Put it in your page": kazoku-ui's embed panel, filled with this package's choices and code.
 await bundle({ entryPoints: ["demo/embed-panel.js"], outfile: "site/embed-panel.js", external: ["./dist/*"] });
 console.log("The standalone game is in site/. Serve it over HTTP to play.");
